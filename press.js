@@ -76,7 +76,8 @@
   function plateRole(index,total){return index===0?'First ink':index===total-1?'Last ink':'Middle ink';}
   function paintProof(){
     $('proof').innerHTML=renderSheet(proof,true);
-    $('moveCount').textContent=proof.moves===1?'1 move':proof.moves+' moves';
+    const ink=job.plates.find(q=>q.id===selected).name;
+    $('moveCount').textContent='Moving: '+ink+' · '+(proof.moves===1?'1 move':proof.moves+' moves');
     const i=proof.stack.indexOf(selected);
     $('before').disabled=i===0;
     $('after').disabled=i===proof.stack.length-1;
@@ -99,8 +100,11 @@
     $('jobs').replaceChildren(...E.jobs.map(j=>{
       const b=button('',{title:j.title,'aria-label':j.title+(done[j.id]?', approved':''),'aria-current':String(j===job),'data-job':j.id,class:done[j.id]?'done':''});
       const num=document.createElement('span'), title=document.createElement('strong'), mark=document.createElement('small');
+      const specimen=document.createElementNS('http://www.w3.org/2000/svg','svg');
+      specimen.setAttribute('class','specimen');specimen.setAttribute('viewBox','13 23 166 177');specimen.setAttribute('aria-hidden','true');
+      const master=E.targetProof(j);specimen.innerHTML=master.stack.map(id=>{const q=j.plates.find(p=>p.id===id);return E.layer(q,master.plates[id]);}).join('');
       num.className='job-num';num.textContent=j.issue;title.textContent=j.title;mark.textContent=done[j.id]?'Stamped ✓':'Open ↗';
-      b.append(num,title,mark);
+      b.append(num,specimen,title,mark);
       b.addEventListener('click',()=>enter(j));
       return b;
     }));
@@ -111,8 +115,15 @@
   function zoom(show){
     $('referenceButton').classList.toggle('enlarged',show);
     $('referenceButton').setAttribute('aria-expanded',String(show));
-    $('referenceLabel').textContent=show?'Put away −':'Reference +';
+    $('referenceLabel').textContent=show?'Fold away −':'Original +';
   }
+  function wipe(value){
+    const v=Math.max(0,Math.min(100,Number(value)||0));
+    $('wipe').value=v;$('sheets').style.setProperty('--wipe',v+'%');
+    $('sheets').dataset.wiped=String(v>0&&v<100);
+    $('wipe').setAttribute('aria-valuetext',v===0?'Your print only':v===100?'Signed original only':v+' percent original');
+  }
+  $('wipe').oninput=e=>wipe(e.target.value);
   function enter(j){
     if(j!==job)open(j);
     playing=true;notes(false);zoom(false);$('folio').hidden=true;$('station').hidden=false;
@@ -156,21 +167,23 @@
     $('intro').textContent=job.intro;
     $('tip').textContent=job.tip;
     $('target').innerHTML=renderSheet(E.targetProof(job),false);
+    $('comparison').innerHTML=$('target').innerHTML.replaceAll('target-grain','comparison-grain');wipe(0);
     $('target').setAttribute('aria-label','Reference poster: '+job.title);
     paintRack(false);paintProof();paintJobs();paintAction();save();
-    say('Compare your proof to the reference, then pull a proof.');
+    say(job.id==='heron'?'Slide to see what’s off. Then drag the print or use the arrows.':'Slide to compare. Adjust the ink plates, then pull a proof.');
   }
   function edit(op,value){
     const focus=document.activeElement?.classList.contains('plate');
     const alreadyRecorded=op==='place'&&grip?.saved;
     const previous=alreadyRecorded?null:JSON.parse(JSON.stringify(proof));
     if(!E.apply(proof,selected,op,value))return false;
+    wipe(0);
     if(previous){undo.push(previous);if(undo.length>50)undo.shift();}
     if(op==='place'&&grip)grip.saved=true;
     printed=false;
     if(op==='order')paintRack(focus);
     paintProof();paintAction();save();
-    say('Check the reference, then pull another proof.');
+    say('Pull a proof when the two prints match.');
     return true;
   }
   function nudge(dx,dy){
@@ -178,7 +191,7 @@
   }
   function print(){
     const result=E.check(job,proof);
-    printed=true;
+    wipe(0);printed=true;
     if(result.ok){
       done[job.id]=true;paintJobs();
       say(jobIndex()+1<E.jobs.length?'Approved. This edition is ready to print.':'Approved. That’s the last job in this edition.','good');
@@ -202,13 +215,13 @@
   $('sound').onclick=()=>{sound=!sound;paintSound();save();if(sound)vibratePrint(false);};
   $('undo').onclick=()=>{
     if(!undo.length)return;
-    proof=undo.pop();printed=false;
+    proof=undo.pop();printed=false;wipe(0);
     paintRack(false);paintProof();paintAction();save();
     say('Last move undone.');
   };
   $('next').onclick=()=>{if(jobIndex()+1<E.jobs.length){open(E.jobs[jobIndex()+1]);$('rack').querySelector('.plate').focus({preventScroll:true});}};
   $('reset').onclick=()=>{
-    proof=E.newProof(job);printed=false;undo=[];
+    proof=E.newProof(job);printed=false;undo=[];wipe(0);
     paintRack(false);paintProof();paintAction();save();
     say('Plates reset. Approved editions stay stamped.');
   };
@@ -220,6 +233,7 @@
   }
   board.addEventListener('pointerdown',e=>{
     if(grip||e.button!==0)return;
+    wipe(0);
     const {x,y}=proof.plates[selected];
     grip={pid:e.pointerId,startX:e.clientX,startY:e.clientY,x,y};
     board.classList.add('dragging');board.setPointerCapture(e.pointerId);
