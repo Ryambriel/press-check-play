@@ -301,3 +301,6 @@
   }).join('');
   paintSound();paintAction();open(job);
 })();
+
+/* Load the updater when a legacy cached shell requests this asset again. */
+;(()=>{if(document.querySelector('script[src$="press-update.js"]'))return;const script=document.createElement('script');script.src=new URL('press-update.js',document.currentScript.src).href;document.head.append(script);})();
