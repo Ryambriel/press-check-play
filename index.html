@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="./press-check-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./press-check-icon-192.png">
 <link rel="manifest" href="./app.webmanifest">
-<link rel="stylesheet" href="press-flip-1.css"><script src="press-engine.js" defer></script><script src="press-flip-1.js" defer></script>
+<link rel="stylesheet" href="press-postcard-1.css"><script src="press-engine.js" defer></script><script src="press-postcard-1.js" defer></script>
 </head><body>
 <main id="folio" aria-labelledby="folioName">
   <div class="cover">
@@ -29,8 +29,12 @@
   <header class="rail"><button type="button" id="exit" aria-label="Return to print orders"><span aria-hidden="true">☰</span> Orders</button><span class="job-sign"><span id="issue"></span> <strong id="title"></strong></span><button type="button" id="instructionsButton" aria-label="Show print instructions" aria-expanded="false">?</button></header>
   <p id="moveCount"></p>
   <section class="table" aria-label="Press bed and reference">
-    <div class="bed"><div class="chase"><div class="sheets" id="sheets"><svg id="proof" viewBox="0 0 192 240" role="img" aria-label="Your proof. Drag to move the selected plate."></svg><svg id="comparison" viewBox="0 0 192 240" role="img" hidden></svg></div></div><div class="flipbar"><span id="sheetView" aria-live="polite">Your print</span><button type="button" id="referenceButton" aria-controls="sheets" aria-keyshortcuts="C">View original</button></div></div>
-    <div class="notes" id="notes" hidden><button type="button" id="closeNotes">Close notes</button><p class="notes-kicker">Printer’s notes</p><p id="intro"></p><p id="tip"></p><p>C swaps prints · 1–3 select inks · arrows nudge · R turns · F mirrors · [ and ] change print order. Or drag the paper and tap the tools.</p></div>
+    <div class="bed"><div class="chase"><div class="sheets"><svg id="proof" viewBox="0 0 192 240" role="img" aria-label="Your proof. Drag to move the selected plate."></svg></div></div></div>
+    <button type="button" class="postcard" id="referenceButton" aria-expanded="false" aria-keyshortcuts="C" aria-label="Enlarge original postcard">
+      <svg id="referenceArt" viewBox="0 0 192 240" aria-hidden="true"></svg>
+      <span id="referenceLabel">Original +</span>
+    </button>
+    <div class="notes" id="notes" hidden><button type="button" id="closeNotes">Close notes</button><p class="notes-kicker">Printer’s notes</p><p id="intro"></p><p id="tip"></p><p>C opens or closes the postcard · 1–3 select inks · arrows nudge · R turns · F mirrors · [ and ] change print order. Or drag the paper and tap the tools.</p></div>
   </section>
   <section class="tray" id="pressTools" aria-label="Press tools">
     <div class="inks"><p class="tool-label">Select an ink <span>· first printed to last</span></p><div id="rack" class="rack" aria-label="Ink plates in print order"></div></div>
