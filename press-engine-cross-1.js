@@ -1,0 +1,217 @@
+/* Press Check: original vector plates and a deterministic registration engine. */
+((root, factory) => {
+  const api=factory();
+  if(typeof module==='object'&&module.exports)module.exports=api;
+  else root.PressEngine=api;
+})(globalThis,()=>{
+  'use strict';
+  const PAPER='#f5ead0';
+  const colors={rust:'#bc4f2e',blue:'#203b51',lake:'#426c65',gold:'#de9a40',violet:'#524264',pink:'#d47e69'};
+  const circle=(cx,cy,r)=>'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'"/>';
+  const path=d=>'<path d="'+d+'"/>';
+  const rect=(x,y,w,h)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"/>';
+  const cut=d=>'<path fill="'+PAPER+'" d="'+d+'"/>';
+  // Both pieces of this one block are the same carving, half a turn apart.
+  // The repeat's centre is twelve points right and up of the usual plate pin.
+  const danceHalfTurn=[1,-1];
+  const danceSole=path('M82 55Q91 48 97 54Q102 60 95 71L85 84L70 76Q73 65 82 55ZM67 81L81 90L75 100Q71 105 63 100L59 97Q56 94 60 90Z')+
+    cut('M81 61L94 60L92 63L78 64ZM75 68L90 66L88 69L73 71ZM66 88L75 93L73 96L64 91Z');
+  const art={
+    sun:circle(115,84,47)+path('M68 86h-13v-2h13M149 118h28v2h-28M105 40v-13h2v13'),
+    heron:path('M33 178Q37 144 63 128Q78 118 90 114Q98 107 85 100Q69 92 70 79Q73 66 93 67L123 71L140 83L102 78Q83 76 81 81Q80 86 98 92Q114 100 110 115Q107 123 96 131Q83 146 74 155Q58 172 33 178ZM72 150L76 151L62 198H58ZM61 155L65 155L52 198H48ZM43 199H116L107 202H35ZM53 205H93L90 208H47Z')+
+      cut('M47 164Q60 146 79 137L75 145Q65 151 47 164ZM91 73a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0')+
+      path('M120 198Q122 168 136 153Q129 170 125 198ZM128 198Q140 174 151 175Q143 180 133 198ZM115 200Q111 178 102 172Q107 182 110 200Z'),
+    swell:path('M24 133Q52 99 91 124Q122 141 153 118L167 118Q154 164 120 172Q86 182 62 162Q40 145 24 161ZM26 171Q43 155 62 172Q90 191 122 181L102 191Q68 196 47 178L27 183Z')+
+      cut('M45 141Q68 128 92 143Q112 155 134 149Q118 163 94 154Q67 139 45 141Z'),
+    moon:path('M127 52Q153 56 157 79Q163 107 137 120Q106 135 90 107Q114 117 130 98Q149 78 127 52Z')+
+      path('M79 69h13v2H79zM86 63h2v14h-2zM154 44h12v2h-12zM159 39h2v12h-2zM60 102h7v2h-7z'),
+    train:path('M24 135H93V158H24ZM95 126H107V119H120V126H137L151 140V158H95ZM30 129h50v4H30zM151 151h12v5h-12z')+
+      circle(40,160,8)+circle(79,160,8)+circle(110,160,8)+circle(137,160,8)+cut('M102 133H117V143H102ZM121 133H134L141 143H121ZM31 140H86V145H31Z'),
+    peaks:path('M23 127L73 58L93 88L122 49L164 150H23Z')+cut('M57 80L73 58L90 82L76 78L69 86ZM103 75L122 49L142 77L124 70L118 82Z')+
+      path('M25 172H163V175H25ZM34 180H161V182H34ZM42 186H130V188H42Z'),
+    steam:path('M104 118Q99 108 111 103Q126 99 126 94Q128 90 122 86Q145 82 147 93Q149 104 130 109Q119 115 117 130H107Z')+
+      circle(152,79,4)+circle(143,74,3),
+    fox:path('M35 137Q20 115 31 99Q43 125 65 122L87 114L97 83L113 96L130 78L133 109L158 119L138 131L118 128L114 148L132 165L120 170L102 156L95 155L78 173L66 173L69 152Q49 151 35 137Z')+
+      cut('M33 102Q47 130 66 125Q55 138 45 140Q30 129 33 102ZM118 119L140 127L152 120L138 123ZM120 112L126 110L126 115Z'),
+    meadow:path('M17 181Q78 151 174 174L166 180L139 183L173 188Q102 205 29 192ZM34 179Q34 161 43 152L39 179ZM144 175Q145 150 161 142Q150 156 150 175ZM139 175Q132 156 121 156L134 177Z'),
+    halo:circle(97,101,57)+path('M21 69H31V71H21ZM25 65H27V75H25ZM151 82H163V84H151ZM156 77H158V89H156Z'),
+    branch:path('M33 55Q107 68 154 146L147 149Q105 81 30 62ZM69 67Q53 41 80 38Q93 45 69 67ZM94 82Q95 51 115 48Q126 67 94 82ZM112 97Q128 78 151 89Q142 108 112 97ZM125 117Q105 137 95 116Q112 106 125 117Z'),
+    fruit:circle(74,96,18)+circle(108,118,20)+circle(142,145,17)+path('M67 168h37v3H67ZM59 174h44v2H59Z'),
+    blossom:path('M51 105c-9-12 1-17 7-9c1-12 13-12 12 0c11-4 16 7 5 10c3 11-8 15-13 5c-8 8-17 1-11-6ZM106 157c-10-8-2-15 5-10c0-12 11-12 12-1c8-4 15 5 6 10c4 8-4 14-11 7c-7 6-15 1-12-6Z'),
+    coast:path('M18 178Q38 161 58 159L64 146L98 146L105 159L157 172L176 188L165 195H22ZM25 200h134v3H25zM57 207h92v2H57z')+
+      cut('M33 184Q67 170 104 176L102 179Q70 175 40 185Z'),
+    tower:path('M72 158L78 96H99L107 158ZM75 96L77 83H101L103 96ZM74 81L89 69L105 81Z')+
+      cut('M85 85h10v7H85zM84 143h10v15H84zM79 108h21v7H79zM77 126h25v6H77z'),
+    beam:path('M90 88L176 54L168 83L90 93ZM77 86L28 72L30 90L77 93Z')+
+      circle(133,53,3)+circle(144,45,2),
+    // The band must sit behind the sail, and the spars must print over the sail.
+    gust:path('M16 72Q47 51 75 58L112 72Q141 81 175 54L173 82Q141 103 111 92L74 79Q47 71 16 93ZM18 105Q49 89 78 98L111 111Q144 119 173 102L171 109Q141 127 109 118L76 106Q44 98 17 112Z')+
+      path('M29 132h23v3H29zM35 139h10v2H35zM150 125h16v2h-16z'),
+    kite:path('M98 32L150 78L110 147L55 88Z')+
+      cut('M66 85L97 45L89 75ZM114 102L139 80L116 123Z')+
+      path('M46 63h17v3H46zM40 70h11v2H40z'),
+    rigging:path('M97 33L101 36L113 144L109 147ZM56 86L148 76L150 79L58 90Z')+
+      '<path d="M110 145C125 166 86 173 96 185S127 196 120 211" fill="none" stroke="#203b51" stroke-width="3" stroke-linecap="round"/>'+
+      path('M117 157L133 153L127 164ZM99 173L81 167L88 180ZM107 190L124 181L122 194Z')+
+      circle(104,83,4),
+    // Both spot inks overlap the façade, but never each other.
+    marketFacade:path('M35 180V92H62V62H78V42H129V57H139V87H158V180H171V185H21V180Z')+
+      circle(104,86,25)+
+      cut('M69 63h5v14h-5ZM135 94h12v13h-12ZM135 112h12v5h-12ZM54 147h24v33H54Zm29 0h30v15H83Zm43 0h17v33h-17Z')+
+      path('M28 193h120v3H28Zm18 9h107v2H46Zm-24 6h53v2H22Z'),
+    marketClock:circle(104,86,19)+
+      cut('M102 70H106V73H102ZM117 84H120V88H117ZM102 99H106V102H102ZM88 84H91V88H88ZM102 84L112 77L114 80L107 87L110 94L107 96L101 87Z'),
+    marketAwning:path('M32 119H154L163 137Q154 145 145 137Q136 145 127 137Q118 145 109 137Q100 145 91 137Q82 145 73 137Q64 145 55 137Q46 145 37 137Q28 144 22 136Z')+
+      cut('M47 121h5l-6 15h-5ZM73 121h5l-4 15h-5ZM101 121h5l-1 15h-5ZM128 121h5l2 15h-5Z')+
+      path('M150 151H169V163H150ZM163 146h2v5h-2Z')+
+      cut('M154 155h11v2h-11Z'),
+    // The emulsion is a single perforated silhouette. Do not paint the
+    // windows paper-coloured: both lower inks must show *through* them.
+    cinemaMoon:circle(99,105,47)+
+      cut('M109 65Q129 70 136 90Q126 78 111 77ZM73 91q7-5 12 1q-5 6-12-1ZM112 133q9-8 15-5q-5 9-15 5Z')+
+      path('M49 65l3-7 2 6 6 2-7 2-2 6-2-6-5-1ZM128 47l3-5 1 5 5 1-5 2-1 4-2-4-4-2Z')+
+      circle(135,53,1.6),
+    cinemaComet:'<g transform="translate(0 8)">'+path('M20 158Q63 124 111 99Q126 88 137 88Q149 88 147 98Q145 107 131 112Q96 122 32 166Q56 141 87 122Q59 134 20 158Z')+
+      path('M36 173Q71 143 96 133Q65 152 40 173ZM17 166l11-9-4 7Z')+
+      cut('M133 95q8-5 9-1q1 4-6 6q-6 0-3-5Z')+'</g>',
+    cinemaFilm:'<g transform="rotate(8 96 120)"><path fill-rule="evenodd" d="M18 86H174V105l-5 4 5 5V151H18Z '+
+      'M28 98h58v40H28Z M95 98h68v40H95Z '+
+      Array.from({length:11},(_,i)=>'M'+(23+14*i)+' 89h7v5h-7Z M'+(23+14*i)+' 143h7v5h-7Z').join(' ')+'"/></g>'+
+      // A clipped tail and an off-centre frame division identify the feed direction.
+      path('M31 183h26v2H31Zm0 6h17v2H31Zm31-6h3v8h-3Zm5 0h1v8h-1Zm3 0h3v8h-3Z'),
+    danceSteps:danceSole+'<g transform="rotate(180 '+(96+12*danceHalfTurn[0])+' '+(120+12*danceHalfTurn[1])+')">'+danceSole+'</g>',
+    danceFloor:path('M42 51L102 31L155 102L162 145L131 192L57 196L33 139Z')+
+      cut('M42 86L120 56L123 60L41 92ZM39 103L129 67L132 71L38 109ZM35 121L140 81L142 85L35 127ZM34 139L149 95L152 99L36 144ZM39 152L155 109L156 113L42 157ZM47 166L158 124L159 128L50 170ZM54 179L160 139L161 143L57 184Z'),
+    danceType:'<g transform="rotate(-7 96 173)">'+
+      path('M20 175H149L145 208H20Z')+
+      '<text x="27" y="194" fill="'+PAPER+'" font-family="Georgia,serif" font-size="17.5" font-weight="bold" letter-spacing=".5">CROSS STEP</text>'+
+      '<text x="27" y="202" fill="'+PAPER+'" font-family="monospace" font-size="5.7" letter-spacing="1">FRIDAY • THE ASH ROOM</text></g>'+
+      path('M145 47l9-15v10l12-4-9 8 5 7-10-3-5 9ZM44 71l-8-7 6 2 3-7 1 8 5 2-6 1Z')+
+      '<path d="M88 92q13-1 20 15t15 9m-1 -4l3 4-5 3" stroke="'+colors.rust+'" stroke-width="2" stroke-linecap="round" fill="none"/>'
+  };
+  // The artwork is authored in final page coordinates. Each plate’s registration data
+  // describes how its physical origin differs from the page, allowing different puzzles.
+  const p=(id,name,color,want={},start={})=>({id,name,color:colors[color],want:{x:0,y:0,r:0,f:false,...want},start:{x:0,y:0,r:0,f:false,...start}});
+  const jobs=[
+    {id:'heron',title:'Marsh Heron',issue:'01',subtitle:'Wildlife proof / two inks',intro:'One plate is out of register. Move the orange plate until its sun sits where it belongs.',tip:'Use the dashed grid or nudge buttons. The blue plate is already lined up.',plates:[
+      p('sun','Sun','rust',{}, {x:-1,y:1}),p('heron','Heron','blue')], order:[['sun','heron']]},
+    {id:'tide',title:'Moon Tide',issue:'02',subtitle:'Harbour circular / two inks',intro:'One plate was mounted backwards. The crescent on the reference shows which way round it goes.',tip:'Mirror changes left and right. Moving the plate does not change which way the crescent faces.',plates:[
+      p('moon','Crescent','gold',{x:1,f:true},{x:0}),p('swell','Swell','blue',{y:-1},{y:-1})],order:[]},
+    {id:'switchback',title:'Switchback',issue:'03',subtitle:'Railway broadside / three inks',intro:'The train should pass in front of the mountains. Stack the plates to keep the carriage visible.',tip:'The plate marked “Printed last” sits on top. Moving a plate up in the stack does not move it on the paper.',plates:[
+      p('train','Carriage','blue'),p('steam','Steam','gold',{f:true},{f:false,y:-1}),p('peaks','Summits','lake',{y:1},{y:1})],order:[['peaks','train'],['steam','train']]},
+    {id:'fox',title:'Fox at Dusk',issue:'04',subtitle:'Woodland study / three inks',intro:'Rebuild the separations for this wildlife print. Check the moon, then look at the fox’s nose and paws.',tip:'Turn rotates a plate a quarter turn at a time. Turn and Mirror are independent.',plates:[
+      p('fox','Fox','rust',{r:0,f:true},{r:1}),p('meadow','Grass','lake',{x:1,y:0},{x:1,y:-1}),p('halo','Moon','pink',{y:1},{y:1})],order:[['halo','fox'],['fox','meadow']]},
+    {id:'orchard',title:'Night Orchard',issue:'05',subtitle:'Growers’ print / three inks',intro:'The fruit and paper blossoms overlap the branch. This edition needs a careful stack as well as exact alignment.',tip:'Use the small registration marks while nudging. Study which ink is visible where two shapes cross.',plates:[
+      p('fruit','Fruit','rust',{x:1,y:-1,r:3},{x:-1,y:0,r:3}),p('blossom','Blossoms','gold',{f:true,y:0},{y:0,f:false}),p('branch','Branch','violet',{x:-1,r:1},{x:0,r:0})],order:[['branch','fruit'],['fruit','blossom']]},
+    {id:'lighthouse',title:'Last Light',issue:'06',subtitle:'Coast station / three inks',intro:'Finish the coast station’s last order. Find the beacon, keep the tower crisp, then bring in the land.',tip:'The beam needs to vanish behind the lantern and emerge on the other side. Watch the coastline along the foot of the tower.',plates:[
+      p('tower','Tower','blue',{x:1,y:-1,r:1},{x:0,y:0,r:0}),p('coast','Headland','lake',{x:0,y:-1,f:true},{x:0,y:0,f:false}),p('beam','Beacon','gold',{x:-1,y:1,r:2},{x:0,y:0,r:1,f:true})],order:[['beam','tower'],['tower','coast']]},
+    {id:'kite-weather',title:'Kite Weather',issue:'07',subtitle:'Seafront festival / three inks',intro:'A gust, a paper sail, and the rigging. All three plates slipped, and the festival print came out backwards in the stack.',tip:'Check where the wind disappears at the paper edge and where the dark spars cross the sail. The loose ribbons make a good landmark.',plates:[
+      p('rigging','Rigging','blue',{x:0,y:1,r:0},{x:1,y:0,r:3,f:true}),
+      p('kite','Paper sail','gold',{x:1,y:-1,r:1},{x:0,y:0,r:2}),
+      p('gust','Wind band','lake',{x:-1,y:0,f:true},{x:0,y:1,f:false})],order:[['gust','kite'],['kite','rigging']]},
+    {id:'market-clock',title:'Market Clock',issue:'08',subtitle:'Market opening / three inks',intro:'Restore the market hall’s opening-day print. The clock and striped awning have both slipped off their stonework.',tip:'Watch the clock hands and the sign at the awning’s right edge. The two spot inks never overlap each other.',plates:[
+      p('marketAwning','Awning','rust',{y:1,r:3,f:true},{x:2,y:-1,r:1}),
+      p('marketFacade','Façade','blue',{x:1,f:true},{x:-1,y:1,r:3,f:true}),
+      p('marketClock','Clock face','gold',{x:-1,y:-1,r:2},{y:1,r:1,f:true})],
+      order:[['marketFacade','marketAwning'],['marketFacade','marketClock']]},
+    {id:'lunar-matinee',title:'Lunar Matinee',issue:'09',subtitle:'16 mm film society / three inks',intro:'A hand-tinted comet travels across two frames of a borrowed film reel. Return the society’s print to its signed proof.',tip:'Compare the comet on either side of the frame divider. Small sprocket holes are windows too, not cream ink.',plates:[
+      p('cinemaComet','Comet','rust',{x:1,f:true},{x:-1,y:1,r:3}),
+      p('cinemaFilm','Film strip','blue',{x:-1,y:1,r:1},{y:-1,r:1,f:true}),
+      p('cinemaMoon','Moon','gold',{x:1,y:-1,r:1},{x:1,y:1})],
+      order:[['cinemaMoon','cinemaComet'],['cinemaComet','cinemaFilm']]},
+    {id:'cross-step',title:'Cross Step',issue:'10',subtitle:'Dance hall broadside / three inks',intro:'Two shoe prints, cut into opposite ends of one carving. The hall wants both steps on the beat.',tip:'The two blue shoes trade places with a half-turn. The pin is off-centre, so check where both heels land after a turn.',plates:[
+      {...p('danceSteps','Footprints','blue',{r:3,f:true},{x:2,r:0,f:true}),halfTurnAt:danceHalfTurn},
+      p('danceFloor','Dance floor','gold',{x:-1,y:1},{x:1,r:3}),
+      p('danceType','Hall lettering','rust',{y:1},{y:-1,f:true})],
+      order:[['danceFloor','danceSteps'],['danceFloor','danceType']]}
+  ];
+  function newProof(job){
+    return {stack:job.plates.map(q=>q.id),plates:Object.fromEntries(job.plates.map(q=>[q.id,{...q.start}])),moves:0};
+  }
+  const bounded=x=>Math.max(-2,Math.min(2,x));
+  function apply(proof,id,op,val){
+    if(!Object.hasOwn(proof.plates,id))return false;
+    const t=proof.plates[id];
+    if(op==='order'){
+      const i=proof.stack.indexOf(id),j=Math.max(0,Math.min(proof.stack.length-1,i+Math.sign(val)));
+      if(i===j)return false;
+      [proof.stack[i],proof.stack[j]]=[proof.stack[j],proof.stack[i]];
+    }else if(op==='place'){
+      const [x,y]=val.map(n=>bounded(Math.trunc(n)));
+      if(t.x===x&&t.y===y)return false;
+      t.x=x;t.y=y;
+    }else if(op==='turn')t.r=(t.r+1)%4;
+    else if(op==='mirror')t.f=!t.f;
+    else return false;
+    proof.moves++;
+    return true;
+  }
+  function targetProof(job){
+    const stack=[];
+    for(let pass=0;pass<10&&stack.length<job.plates.length;pass++){
+      for(const q of job.plates){
+        if(!stack.includes(q.id)&&!job.order.some(([a,b])=>b===q.id&&!stack.includes(a)))stack.push(q.id);
+      }
+    }
+    return {stack,plates:Object.fromEntries(job.plates.map(q=>[q.id,{...q.want}])),moves:0};
+  }
+  function acceptedPoses(q){
+    const {want,halfTurnAt}=q;
+    if(!halfTurnAt)return [want];
+    // A half turn about the nominal pin sends the carving's centre to
+    // its reflection in that pin. Shift the pin twice the offset so the
+    // same artwork lands on the same paper, without requiring the same pose.
+    const x=2*halfTurnAt[0]-want.x,y=2*halfTurnAt[1]-want.y;
+    return x===bounded(x)&&y===bounded(y)?[want,{...want,x,y,r:(want.r+2)%4}]:[want];
+  }
+  function check(job,proof){
+    let registration=0,orientation=0;
+    for(const q of job.plates){
+      const t=proof.plates[q.id], poses=acceptedPoses(q);
+      const facing=poses.filter(p=>p.r===t.r&&p.f===t.f);
+      if(!facing.length)orientation++;
+      if(!(facing.length?facing:poses).some(p=>p.x===t.x&&p.y===t.y))registration++;
+    }
+    const stack=job.order.some(([a,b])=>proof.stack.indexOf(a)>proof.stack.indexOf(b));
+    return {ok:!registration&&!orientation&&!stack,registration,orientation,stack};
+  }
+  // Plate adjustments commute with the stacking operations. A drag is scored
+  // in horizontal plus vertical grid steps, the same as keyboard nudges.
+  function minimumMoves(job){
+    const adjustments=job.plates.reduce((n,q)=>n+Math.min(...acceptedPoses(q).map(want=>
+      Math.abs(want.x-q.start.x)+Math.abs(want.y-q.start.y)
+      +(want.r-q.start.r+4)%4+Number(want.f!==q.start.f))),0);
+    const start=job.plates.map(p=>p.id),queue=[[start,0]],seen=new Set([start.join('|')]);
+    for(const [stack,d] of queue){
+      if(job.order.every(([a,b])=>stack.indexOf(a)<stack.indexOf(b)))return adjustments+d;
+      for(let i=0;i+1<stack.length;i++){
+        const next=[...stack];[next[i],next[i+1]]=[next[i+1],next[i]];
+        const key=next.join('|');
+        if(!seen.has(key)){seen.add(key);queue.push([next,d+1]);}
+      }
+    }
+    throw new Error('Invalid press order: '+job.id);
+  }
+  function restore(job,raw){
+    const fresh=newProof(job);
+    if(!raw||!Array.isArray(raw.stack)||raw.stack.length!==job.plates.length||new Set(raw.stack).size!==job.plates.length||!raw.stack.every(id=>Object.hasOwn(fresh.plates,id)))return fresh;
+    const output={...fresh,stack:[...raw.stack],moves:Math.max(0,Math.min(99999,Number.isInteger(raw.moves)?raw.moves:0))};
+    for(const id of output.stack){
+      const q=raw.plates?.[id];
+      if(q&&Number.isInteger(q.x)&&Number.isInteger(q.y)&&Number.isInteger(q.r)&&q.r>=0&&q.r<=3)output.plates[id]={x:bounded(q.x),y:bounded(q.y),r:q.r,f:q.f===true};
+    }
+    return output;
+  }
+  // The affine composition is T_current × inverse(T_reference). Its inverse
+  // explicitly reverses rotation before reflection, including translated pivots.
+  const t=(x,y)=>'translate('+x+' '+y+')';
+  const rot=r=>'rotate('+(r*90)+')';
+  const reflect=f=>'scale('+(f?-1:1)+' 1)';
+  function plateTransform(now,want){
+    return [t(96+now.x*12,120+now.y*12),rot(now.r),reflect(now.f),reflect(want.f),rot(-want.r),t(-96-want.x*12,-120-want.y*12)].join(' ');
+  }
+  function layer(q,now){
+    return '<g fill="'+q.color+'" transform="'+plateTransform(now,q.want)+'">'+art[q.id]+'</g>';
+  }
+  return {PAPER,colors,jobs,newProof,targetProof,apply,check,restore,layer,plateTransform,minimumMoves};
+});
