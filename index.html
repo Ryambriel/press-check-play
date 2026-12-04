@@ -1,74 +1,38 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#3b2e26">
-<meta name="description" content="A print-shop puzzle game about aligning plates and layering ink.">
-<title>Press Check</title>
-<link rel="stylesheet" href="press.css">
-<script src="press-engine.js" defer></script>
-<script src="press.js" defer></script>
-</head>
-<body>
-<header class="mast">
-  <a href="https://github.com/Ryambriel/press-check-play">GitHub</a>
-  <div class="brand"><i aria-hidden="true"><span></span><span></span><span></span></i><h1>Press Check</h1></div>
-  <div class="mast-out"><span id="progress" class="edition" aria-live="polite"></span><button id="sound" type="button" aria-pressed="false">Sound off</button></div>
-</header>
-<main class="shop">
-  <header class="job-head">
-    <div><p class="eyebrow" id="issue"></p><h2 id="title"></h2></div>
-    <p id="intro" class="instructions"></p>
-  </header>
-  <section class="bench" aria-label="Print workbench">
-    <div class="work">
-      <header class="sheet-title"><span>YOUR PROOF</span><span id="moveCount"></span></header>
-      <div class="chase">
-        <svg id="proof" viewBox="0 0 192 240" aria-label="Current plate arrangement. Drag to nudge the selected plate." role="img"></svg>
-      </div>
-    </div>
-    <div class="master">
-      <header class="sheet-title"><span>REFERENCE PRINT</span><span class="copy-mark" aria-hidden="true">+</span></header>
-      <div class="paper"><svg id="target" viewBox="0 0 192 240" aria-label="Reference poster to reproduce" role="img"></svg></div>
-    </div>
-    <div class="controls">
-      <div class="rack-head"><h3>Ink stack</h3><p>Last ink sits on top.</p></div>
-      <div id="rack" class="rack" aria-label="Ink plates listed in print order"></div>
-      <div class="tools">
-        <div class="direct">
-          <h3>Nudge</h3>
-          <div class="arrows" aria-label="Nudge selected plate">
-            <button type="button" class="up" data-move="0,-1" aria-label="Nudge up" title="Nudge up">↑</button>
-            <button type="button" class="left" data-move="-1,0" aria-label="Nudge left" title="Nudge left">←</button>
-            <button type="button" class="down" data-move="0,1" aria-label="Nudge down" title="Nudge down">↓</button>
-            <button type="button" class="right" data-move="1,0" aria-label="Nudge right" title="Nudge right">→</button>
-          </div>
-        </div>
-        <div class="toolgroup">
-          <h3>Orientation</h3>
-          <button id="turn" type="button" title="R">Turn 90°</button>
-          <button id="mirror" type="button" title="F">Mirror</button>
-        </div>
-        <div class="toolgroup">
-          <h3>Print order</h3>
-          <button id="before" type="button" title="[">Print earlier</button>
-          <button id="after" type="button" title="]">Print later</button>
-        </div>
-      </div>
-      <div class="actions">
-        <button id="print" class="print" type="button">Pull proof</button>
-        <button id="next" class="print" type="button" hidden>Next job</button>
-        <button id="undo" class="quiet" type="button" disabled>Undo</button>
-        <button id="reset" class="quiet" type="button">Reset</button>
-      </div>
-      <p id="status" class="status" role="status">Compare your proof to the reference, then pull a proof.</p>
-    </div>
-  </section>
-  <section class="bottom">
-    <details><summary>Shop notes</summary><p id="tip"></p><p>Keyboard: 1–3 select plates; arrows nudge, R turns, F mirrors, [ and ] change print order. On a phone, tap the controls or drag the proof.</p></details>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eadec1"><meta name="description" content="Pull a proof at a little print shop. Six ink-on-paper puzzles for touch and keyboard.">
+<title>Press Check</title><link rel="stylesheet" href="press.css?v=folio-2"><script src="press-engine.js" defer></script><script src="press.js?v=folio-2" defer></script>
+</head><body>
+<main id="folio" aria-labelledby="folioName">
+  <div class="cover">
+    <div class="cover-top"><span>Independent print works</span><span>Vol. I</span></div>
+    <h1 id="folioName">Press<br><em>Check</em><b aria-hidden="true">.</b></h1>
+    <svg id="coverArt" viewBox="0 30 192 175" aria-hidden="true"></svg>
+    <p class="cover-caption">Studies in ink &amp; registration.</p>
+  </div>
+  <section class="catalog" aria-label="Print order book">
+    <div class="catalog-top"><span class="imprint">P / C</span><button id="sound" aria-pressed="false" type="button">Sound off</button></div>
+    <p class="catalog-kicker">Orders on the spindle</p><h2>At the press.</h2>
+    <p class="catalog-copy">Choose a poster. Slide, turn and stack its ink plates to match the signed print.</p>
     <nav id="jobs" aria-label="Print orders"></nav>
+    <div class="folio-bottom"><button type="button" id="resume">Open press</button><span id="progress"></span></div>
+    <a href="https://github.com/Ryambriel/press-check-play">GitHub</a>
   </section>
 </main>
-</body>
-</html>
+<main id="station" hidden aria-label="Printing workbench">
+  <header class="rail"><button type="button" id="exit" aria-label="Return to print orders"><span aria-hidden="true">☰</span> Orders</button><span class="job-sign"><span id="issue"></span> <strong id="title"></strong></span><button type="button" id="instructionsButton" aria-label="Show print instructions" aria-expanded="false">?</button></header>
+  <section class="table" aria-label="Press bed and reference">
+    <div class="bed"><div class="chase"><svg id="proof" viewBox="0 0 192 240" role="img" aria-label="Your proof. Drag to nudge the selected plate."></svg></div><span id="moveCount"></span></div>
+    <button type="button" class="master" id="referenceButton" title="Enlarge or put away the reference" aria-expanded="false"><span class="pin" aria-hidden="true"></span><svg id="target" viewBox="0 0 192 240" role="img"></svg><span class="reference-label" id="referenceLabel">Reference +</span></button>
+    <div class="notes" id="notes" hidden><button type="button" id="closeNotes">Close notes</button><p class="notes-kicker">Printer’s notes</p><p id="intro"></p><p id="tip"></p><p>1–3 select inks · arrows nudge · R turns · F mirrors · [ and ] change print order. Or drag the paper and tap the tools.</p></div>
+  </section>
+  <section class="tray" aria-label="Press tools">
+    <div class="inks"><p class="tool-label">Ink rollers <span>first to last</span></p><div id="rack" class="rack" aria-label="Ink plates in print order"></div></div>
+    <div class="register"><p class="tool-label">Registration</p><div class="arrows"><button data-move="-1,0" aria-label="Nudge left">←</button><button data-move="0,-1" aria-label="Nudge up">↑</button><button data-move="0,1" aria-label="Nudge down">↓</button><button data-move="1,0" aria-label="Nudge right">→</button></div></div>
+    <div class="flips"><p class="tool-label">Plate</p><div><button id="turn" title="R">Turn 90°</button><button id="mirror" title="F">Mirror</button></div></div>
+    <div class="order"><p class="tool-label">Print order</p><div><button id="before" title="Print earlier" aria-label="Print earlier">Earlier</button><button id="after" title="Print later" aria-label="Print later">Later</button></div></div>
+  </section>
+  <footer class="press-foot"><div class="minor"><button id="undo" disabled>Undo</button><button id="reset">Reset</button></div><p id="status" class="status" role="status" aria-live="polite"></p><div class="proof-lever"><button id="print">Pull proof</button><button id="next" hidden>Next job</button></div></footer>
+</main>
+</body></html>

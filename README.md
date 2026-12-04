@@ -2,6 +2,8 @@
 
 [Play Press Check](https://ryambriel.github.io/press-check-play/)
 
-Turn and order inks to match a poster. Works with keyboard or touch in a browser.
+![Cover art for Press Check](thumbnail.webp)
 
-This repository contains only the static browser build served by GitHub Pages. The development repository stays private.
+Pull proofs in a printmaker’s workshop.
+
+This repository contains the browser build served by GitHub Pages. The development repository is private.
