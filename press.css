@@ -16,6 +16,16 @@ button:disabled{cursor:default;color:#797564}
 .cover-caption{font:italic 1.15rem/1.2 Georgia,serif;border-bottom:1px solid;padding-bottom:.55rem}
 .catalog{width:min(100%,35rem);margin:auto;padding:clamp(1.3rem,4vw,4rem)}
 .catalog-top{margin-bottom:clamp(1rem,6vh,4rem);padding:0 0 .6rem;border-bottom:3px double var(--ink)}.catalog-top button,.catalog a{font:700 .79rem ui-monospace,monospace;text-decoration:underline;text-underline-offset:3px}
+.catalog-actions{display:flex;align-items:center;gap:clamp(.25rem,1vw,.65rem)}
+#settingsDialog{padding:0;width:min(24rem,calc(100% - 2rem));max-height:calc(100% - 2rem);overflow:auto;color:var(--ink);background:#f6ead0;border:3px double var(--ink);box-shadow:.45rem .45rem 0 #34261e4d}
+#settingsDialog::backdrop{background:#282523a6}
+.settings-paper{padding:clamp(.85rem,4vw,1.5rem);background:repeating-linear-gradient(3deg,transparent 0 7px,#6a503407 7.5px 8px)}
+.settings-imprint{padding-bottom:.45rem;border-bottom:1px solid var(--line);font:700 .68rem/1.2 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase}
+.settings-paper h2{font:italic 500 clamp(1.85rem,6vw,2.55rem)/1 Georgia,serif;margin:.45rem 0 .6rem}
+#restartDetail{font:1rem/1.35 Georgia,serif}
+.settings-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.55rem;margin-top:1rem}
+.settings-actions button{padding:.35rem .75rem;border:1px solid currentColor;font:700 .78rem ui-monospace,monospace}
+.settings-actions .restart-action{color:#fff1d4;background:var(--rust);border-color:var(--rust)}
 .imprint{letter-spacing:.35em}.catalog h2{font:italic 500 clamp(2.5rem,5vw,4.5rem)/1 Georgia,serif;letter-spacing:-.065em;margin:.15em 0}.catalog-copy{font:1.06rem/1.38 Georgia,serif;max-width:28ch}
 #jobs{border-top:1px solid var(--ink);margin:clamp(.8rem,3vh,2rem) 0 .8rem}
 #jobs button{width:100%;display:flex;align-items:center;gap:.9rem;min-height:clamp(42px,6vh,64px);border-bottom:1px solid #9c8d75;text-align:left;padding:.3rem .08rem}

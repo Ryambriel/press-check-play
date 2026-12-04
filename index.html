@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="./press-check-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./press-check-icon-192.png">
 <link rel="manifest" href="./app.webmanifest">
-<link rel="stylesheet" href="press.css?v=proof-strip-2"><script src="press-engine.js" defer></script><script src="press.js?v=proof-strip-2" defer></script>
+<link rel="stylesheet" href="press.css?v=proof-strip-3"><script src="press-engine.js" defer></script><script src="press.js?v=proof-strip-3" defer></script>
 </head><body>
 <main id="folio" aria-labelledby="folioName">
   <div class="cover">
@@ -17,7 +17,7 @@
     <p class="cover-caption">Studies in ink &amp; registration.</p>
   </div>
   <section class="catalog" aria-label="Print order book">
-    <div class="catalog-top"><span class="imprint">P / C</span><button id="sound" aria-pressed="false" type="button">Sound off</button></div>
+    <div class="catalog-top"><span class="imprint">P / C</span><div class="catalog-actions"><button id="sound" aria-pressed="false" type="button">Sound off</button><button id="settingsButton" type="button" aria-haspopup="dialog">Settings</button></div></div>
     <p class="catalog-kicker">The specimen drawer</p><h2>Six small editions.</h2>
     <p class="catalog-copy">Pick a print. A colour has slipped out of place. Move its ink plate to match the signed original.</p>
     <nav id="jobs" aria-label="Print orders"></nav>
@@ -40,4 +40,19 @@
   </section>
   <footer class="press-foot"><div class="minor"><button id="undo" disabled>Undo</button><button id="reset">Reset</button></div><p id="status" class="status" role="status" aria-live="polite"></p><div class="proof-lever"><button id="print">Pull proof</button><button id="next" hidden>Next job</button></div></footer>
 </main>
+<dialog id="settingsDialog" aria-labelledby="settingsTitle">
+  <div class="settings-paper">
+    <section id="settingsMenu">
+      <p class="settings-imprint">P / C · Print shop</p>
+      <h2 id="settingsTitle">Settings</h2>
+      <div class="settings-actions"><button id="settingsClose" type="button">Close</button><button id="restartPrompt" class="restart-action" type="button">Full restart</button></div>
+    </section>
+    <section id="restartConfirm" hidden>
+      <p class="settings-imprint">Full restart</p>
+      <h2 id="restartTitle">Are you sure?</h2>
+      <p id="restartDetail">This clears all approvals and saved plate positions. You’ll start again at the first print. Your sound setting stays the same.</p>
+      <div class="settings-actions"><button id="restartCancel" type="button">Cancel</button><button id="restartDo" class="restart-action" type="button">Restart game</button></div>
+    </section>
+  </div>
+</dialog>
 </body></html>

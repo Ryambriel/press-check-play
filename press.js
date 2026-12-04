@@ -158,8 +158,9 @@
     $('next').hidden=!(passed&&jobIndex()+1<E.jobs.length);
     $('print').hidden=passed&&jobIndex()+1<E.jobs.length;
   }
-  function open(next){
-    save();notes(false);zoom(false);
+  function open(next, persistPrior=true){
+    if(persistPrior)save();
+    notes(false);zoom(false);
     job=next;proof=E.restore(job,records[job.id]);selected=job.plates[0].id;printed=false;grip=null;undo=[];
     $('proof').classList.remove('dragging');
     $('issue').textContent='No. '+job.issue+' /';
@@ -213,6 +214,29 @@
   $('before').onclick=()=>edit('order',-1);$('after').onclick=()=>edit('order',1);
   $('print').onclick=print;
   $('sound').onclick=()=>{sound=!sound;paintSound();save();if(sound)vibratePrint(false);};
+  const settings=$('settingsDialog');
+  $('settingsButton').onclick=()=>{
+    $('restartConfirm').hidden=true;$('settingsMenu').hidden=false;
+    settings.setAttribute('aria-labelledby','settingsTitle');settings.removeAttribute('aria-describedby');
+    settings.showModal();$('settingsClose').focus();
+  };
+  $('restartPrompt').onclick=()=>{
+    if(!settings.open)return;
+    $('settingsMenu').hidden=true;$('restartConfirm').hidden=false;
+    settings.setAttribute('aria-labelledby','restartTitle');settings.setAttribute('aria-describedby','restartDetail');
+    $('restartCancel').focus();
+  };
+  $('settingsClose').onclick=$('restartCancel').onclick=()=>settings.close();
+  settings.addEventListener('cancel',e=>{e.preventDefault();settings.close();});
+  settings.addEventListener('click',e=>{if(e.target===settings)settings.close();});
+  settings.addEventListener('close',()=>$('settingsButton').focus({preventScroll:true}));
+  $('restartDo').onclick=()=>{
+    if(!settings.open||$('restartConfirm').hidden)return;
+    for(const id of Object.keys(done))delete done[id];
+    for(const id of Object.keys(records))delete records[id];
+    open(E.jobs[0],false);
+    settings.close();
+  };
   $('undo').onclick=()=>{
     if(!undo.length)return;
     proof=undo.pop();printed=false;wipe(0);
