@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#eadec1"><meta name="description" content="Pull a proof at a little print shop. Six ink-on-paper puzzles for touch and keyboard.">
+<meta name="theme-color" content="#eadec1"><meta name="description" content="Pull a proof at a little print shop. Seven ink-on-paper puzzles for touch and keyboard.">
 <title>Press Check</title>
 <!-- Bump the UTC release stamp whenever the public game changes. -->
-<meta name="press-release" content="202612041751">
+<meta name="press-release" content="202612041800">
 <meta name="apple-mobile-web-app-title" content="Press Check">
 <link rel="apple-touch-icon" sizes="180x180" href="./press-check-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./press-check-icon-192.png">
 <link rel="manifest" href="./app.webmanifest">
-<link rel="stylesheet" href="press-postcard-1.css"><script src="press-engine.js" defer></script><script src="press-postcard-1.js" defer></script>
+<link rel="stylesheet" href="press.css?v=postcard-1"><script src="press-engine-kite-score-1.js" defer></script><script src="press-kite-score-1.js" defer></script>
 <script src="press-update.js" defer></script>
 </head><body>
 <main id="folio" aria-labelledby="folioName">
@@ -21,7 +21,7 @@
   </div>
   <section class="catalog" aria-label="Print order book">
     <div class="catalog-top"><span class="imprint">P / C</span><div class="catalog-actions"><button id="sound" aria-pressed="false" type="button">Sound off</button><button id="settingsButton" type="button" aria-haspopup="dialog">Settings</button></div></div>
-    <p class="catalog-kicker">The specimen drawer</p><h2>Six small editions.</h2>
+    <p class="catalog-kicker">The specimen drawer</p><h2>Seven small editions.</h2>
     <p class="catalog-copy">Pick a print. A colour has slipped out of place. Move its ink plate to match the signed original.</p>
     <nav id="jobs" aria-label="Print orders"></nav>
     <div class="folio-bottom"><button type="button" id="resume">Open press</button><span id="progress"></span></div>
@@ -37,7 +37,7 @@
       <svg id="referenceArt" viewBox="0 0 192 240" aria-hidden="true"></svg>
       <span id="referenceLabel">Original +</span>
     </button>
-    <div class="notes" id="notes" hidden><button type="button" id="closeNotes">Close notes</button><p class="notes-kicker">Printer’s notes</p><p id="intro"></p><p id="tip"></p><p>C opens or closes the postcard · 1–3 select inks · arrows nudge · R turns · F mirrors · [ and ] change print order. Or drag the paper and tap the tools.</p></div>
+    <div class="notes" id="notes" hidden><button type="button" id="closeNotes">Close notes</button><p class="notes-kicker">Printer’s notes</p><p id="intro"></p><p id="tip"></p><p>C opens or closes the postcard · 1–3 select inks · arrows nudge · R turns · F mirrors · [ and ] change print order. Or drag the paper and tap the tools.</p><p>Each grid step, turn, mirror, ink swap, or Undo costs one move. Reset starts a new attempt without erasing your best.</p></div>
   </section>
   <section class="tray" id="pressTools" aria-label="Press tools">
     <div class="inks"><p class="tool-label">Select an ink <span>· first printed to last</span></p><div id="rack" class="rack" aria-label="Ink plates in print order"></div></div>
@@ -57,7 +57,7 @@
     <section id="restartConfirm" hidden>
       <p class="settings-imprint">Full restart</p>
       <h2 id="restartTitle">Are you sure?</h2>
-      <p id="restartDetail">This clears all approvals and saved plate positions. You’ll start again at the first print. Your sound setting stays the same.</p>
+      <p id="restartDetail">This clears your approvals, best scores, and saved plate positions. You’ll start again at the first print. Your sound setting stays the same.</p>
       <div class="settings-actions"><button id="restartCancel" type="button">Cancel</button><button id="restartDo" class="restart-action" type="button">Restart game</button></div>
     </section>
   </div>
