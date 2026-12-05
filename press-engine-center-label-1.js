@@ -1,0 +1,446 @@
+/* Press Check: original vector plates and a deterministic registration engine. */
+((root, factory) => {
+  const api=factory();
+  if(typeof module==='object'&&module.exports)module.exports=api;
+  else root.PressEngine=api;
+})(globalThis,()=>{
+  'use strict';
+  const PAPER='#f5ead0';
+  const colors={rust:'#bc4f2e',blue:'#203b51',lake:'#426c65',gold:'#de9a40',violet:'#524264',pink:'#d47e69'};
+  const circle=(cx,cy,r)=>'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'"/>';
+  const path=d=>'<path d="'+d+'"/>';
+  const rect=(x,y,w,h)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"/>';
+  const cut=d=>'<path fill="'+PAPER+'" d="'+d+'"/>';
+  // Both pieces of this one block are the same carving, half a turn apart.
+  // The repeat's centre is twelve points right and up of the usual plate pin.
+  const danceHalfTurn=[1,-1];
+  const danceSole=path('M82 55Q91 48 97 54Q102 60 95 71L85 84L70 76Q73 65 82 55ZM67 81L81 90L75 100Q71 105 63 100L59 97Q56 94 60 90Z')+
+    cut('M81 61L94 60L92 63L78 64ZM75 68L90 66L88 69L73 71ZM66 88L75 93L73 96L64 91Z');
+  // Two pulls from the very same block. These contours live in the die's
+  // coordinates, rather than on the paper; the pin and the cut never change.
+  const west={x:-2,y:-1,r:0,f:false},east={x:1,y:0,r:2,f:true};
+  const swift='<path fill-rule="evenodd" d="M-43 -42Q-20 -33 0 -16Q8 -10 12 -5Q20 -6 24 -3L33 -2L25 1Q20 5 11 5L-19 14L-12 6L-30 9L-11 -3Q-29 -14 -43 -42Z M-29 -28Q-14 -15 0 -8Q-14 -13 -29 -28Z M-12 0L3 -4L-5 0Z"/>';
+  const swiftAt=p=>'<g transform="translate('+(96+12*p.x)+' '+(120+12*p.y)+') rotate('+90*p.r+') scale('+(p.f?-1:1)+' 1)">'+swift+'</g>';
+  // Job stock for the counter commissions. Kept as three actual separations,
+  // not a flattened illustration with invisible puzzle handles.
+  const inkLine=(d,width=1)=>'<path d="'+d+'" fill="none" stroke="currentColor" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round"/>';
+  const ink=(c,marks)=>'<g color="'+colors[c]+'">'+marks+'</g>';
+  const type=(x,y,size,copy,extra='')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" '+extra+'>'+copy+'</text>';
+  const mono='font-family="monospace"',serif='font-family="Georgia,serif"';
+  const washPort='<g>'+circle(62,124,27)+cut('M41 128q20-12 40-4-16-3-21 1-11 6-19 6ZM51 111q3-6 8-3q-2 4-8 3ZM69 117q8-4 10 1-6 4-10-1Z')+
+    '<path fill-rule="evenodd" d="M45 120a18 18 0 1 1 32 16a21 21 0 1 0-32-16Z"/></g>';
+  const flower=(x,y,s,r)=>'<g transform="translate('+x+' '+y+') rotate('+r+') scale('+s+')">'+
+    path('M-2 1Q-21 2-17-7Q-14-13-6-6Q-13-19-3-18Q1-18 1-7Q6-21 12-14Q17-8 7-3Q21-4 18 4Q17 9 7 5Q17 16 9 18Q2 18 0 8Q-3 19-10 14Q-15 10-7 4Z')+
+    '<path d="M-4 0q4-5 8 0l-3 4Z" fill="'+PAPER+'"/></g>';
+  const bellflower=(x,y,s,r)=>'<g transform="translate('+x+' '+y+') rotate('+r+') scale('+s+')">'+
+    path('M-16 -15Q-8 -13-3-7Q-4-15 1-22Q7-18 8-9L18-15Q20 0 13 5Q8 11 1 11Q-12 10-16-15Z')+
+    cut('M-11-10q5 7 9 10-7-1-9-10Z')+'</g>';
+  const art={
+    // After Hours. Six commissions left on the printshop counter at closing.
+    // Holes in a block are genuine knockout contours, not paper paint.
+    puppetLight:ink('gold',
+      path('M27 148L136 48Q144 43 146 51L157 132Q158 138 152 140L44 174Z')+
+      path('M19 163l10-12 12 17-12 6ZM17 172l7-3 2 4-7 4Z')+
+      inkLine('M126 44l7-8m9 7 3-8m7 12 5-5',1.8)),
+    puppetHare:ink('rust',
+      path('M48 172Q53 161 66 152L89 121Q95 113 95 104Q94 93 98 83L103 70Q105 66 108 68Q111 70 108 78L105 95L120 66Q123 60 126 62Q129 64 126 70L117 92Q121 91 127 96L140 101Q148 103 148 108Q147 113 135 113Q134 121 124 125L118 134Q106 139 100 146L79 175L69 183Z')+
+      cut('M128 99a2.5 2.5 0 1 0 .1 0ZM58 169l14-12-7 10ZM111 126q6 1 11-4-3 6-11 7Z')+
+      type(66,199,6,'PAPER SHADOW THEATRE',mono+' letter-spacing="1.1"')),
+    puppetStage:ink('blue',
+      path('M18 50h155v10H18ZM18 59h31q-2 31-19 54l6 5-2 4 7 35H18Zm124 0h31v103h-24l7-39-4-4 3-5q-13-19-13-55Z')+
+      path('M16 175h160v7H16ZM19 183h35v2H19Zm125 0h28v2h-28Z')+
+      cut('M24 68l2 31-4 6Zm136-4 4 35 1-25-3-11Zm-137 70 4 16h-4Z')+
+      type(19,42,15,'Shadow Show',serif+' font-weight="bold" font-style="italic"')+
+      type(172,41,6,'SEAT 15',mono+' text-anchor="end"')),
+    keyBoard:ink('blue',
+      path('M23 61l7-9h132l8 9v115l-8 9H30l-7-9Z')+
+      cut('M28 63l6-6h124l8 7-9-4H34Zm1 104v7l6 6h112l-113 2-7-8Z')+
+      '<g fill="'+PAPER+'">'+type(96,81,14,'KEY SERVICE',serif+' text-anchor="middle" letter-spacing="1.9" font-weight="bold"')+'</g>'+
+      type(24,195,6,'SPARES CUT WHILE YOU WAIT',mono+' letter-spacing=".9"')),
+    // The brass plate is bilaterally symmetric about paper x = 108. Its
+    // machined keyway and both screw slots are symmetric too.
+    keyEscutcheon:'<path fill-rule="evenodd" d="M108 82Q128 82 128 100L121 105V144L128 151V163Q120 173 108 175Q96 173 88 163V151L95 144V105L88 100Q88 82 108 82Z M108 113a8 8 0 1 0 0 16a8 8 0 1 0 0-16Z M105 129h6l3 13h-12Z M102 92h12v3h-12Z M103 158h10v3h-10Z"/>',
+    keyCut:ink('rust','<g transform="rotate(-26 91 143)">'+
+      '<path fill-rule="evenodd" d="M41 134Q48 121 60 127Q69 129 70 137H139v12h-6v-5h-5v7h-6v-8h-7v-2H69Q65 151 54 153Q39 153 39 141Q39 137 41 134Z M46 138Q46 144 51 146Q58 148 61 141Q63 134 56 133Q49 131 46 138Z"/>'+
+      inkLine('M75 136h40',1.2)+'</g>'+path('M142 186h21v3h-21Zm6 5h15v2h-15Z')),
+    supperCloth:ink('lake',
+      path('M19 101l72-30 84 40-5 69-64 14-85-19Z')+
+      '<g fill="'+PAPER+'">'+Array.from({length:5},(_,j)=>Array.from({length:7},(_,i)=>(i+j)%2===0?path('M'+(28+i*18+j*1.3)+' '+(125+j*10-i*2.6)+'l9-1.4 3.7 5-9.5 1.3Z'):'').join('')).join('')+'</g>'+
+      type(24,202,5.8,'COUNTER PRINT / NIGHT WINDOW',mono+' letter-spacing=".55"')),
+    supperBowl:ink('rust',
+      path('M39 126Q40 153 68 163L71 168H105L110 162Q129 153 135 134Q147 136 154 126Q159 118 153 115Q147 111 136 117V115Q86 102 39 119Z')+
+      cut('M43 121Q86 110 130 117Q110 128 70 128Q50 127 43 124ZM138 121Q146 116 150 119Q149 126 136 128Z')+
+      path('M66 102Q73 94 66 87Q58 80 69 68Q64 79 72 85Q83 95 66 102ZM91 100Q101 90 93 77Q87 67 97 57Q93 67 99 75Q111 91 91 100Z')+
+      path('M108 96q11-8 7-16q-4-7 3-15-3 8 1 13 8 12-11 18Z')),
+    supperSlip:ink('blue','<g transform="rotate(12 137 132)">'+
+      '<path fill-rule="evenodd" d="M115 84h45v84l-4-3-4 3-4-3-5 3-4-3-5 3-4-3-4 3-4-3-3 2Z M119 124h36v11h-36Z"/>'+
+      '<g fill="'+PAPER+'">'+type(119,94,5.2,'NIGHT SHIFT',mono)+type(119,106,11,'No. 3',serif+' font-style="italic"')+
+      path('M119 111h34v1.5h-34Zm0 5h21v1.5h-21Zm0 25h10v2h-10Zm0 7h25v1.8h-25Zm0 5h33v1.8h-33Z')+'</g></g>'+
+      type(23,48,18,'Soup at Nine',serif+' font-style="italic" font-weight="bold"')+
+      inkLine('M24 55h72m4 0h9',1.6)),
+    washCabinet:ink('lake',
+      '<path fill-rule="evenodd" d="M24 88l5-6h136l4 6v83H24Z M37 125a25 25 0 1 0 50 0a25 25 0 1 0-50 0Z M105 116a25 25 0 1 0 50 0a25 25 0 1 0-50 0Z"/>'+
+      path('M21 174h53v5H21Zm109 0h42v5h-42ZM26 72h52v5H26Z')+
+      '<g fill="'+PAPER+'">'+type(74,96,4.5,'WASH / 14',mono+' letter-spacing=".5"')+
+      inkLine('M96 90v65',1).replace('currentColor',PAPER)+
+      type(34,161,5,'TWELVE MIN.',mono+' letter-spacing=".5"')+circle(155,93,3.2)+circle(144,94,1.3)+
+      path('M31 97h20v1H31Zm0 3h15v1H31Zm72-7h19v1h-19Zm49 14h8v2h-8Zm-119 29h5v10h-5Z')+'</g>'+
+      path('M155 90l1 4 2-2-1-3Z')+
+      cut('M30 91h25v4H30Zm108 65h24v4h-24Zm-1 6h21v2h-21Z')+
+      type(23,61,16,'Coin Laundry',serif+' font-style="italic" font-weight="bold"')+
+      type(23,195,5.8,'WASH • RINSE • HIGH SPIN',mono+' letter-spacing=".6"')),
+    washDrums:washPort+'<g transform="rotate(180 96 120)">'+washPort+'</g>',
+    washTag:ink('blue','<g transform="rotate(-9 130 143)">'+
+      path('M105 131h49l10 10-9 20h-50Z')+
+      '<g fill="'+PAPER+'">'+type(111,142,6,'MACHINE B',mono+' letter-spacing=".3"')+type(110,154,9,'SPIN',serif+' font-weight="bold"')+circle(154,140,2.2)+'</g></g>'+
+      inkLine('M152 136q12-8 12-20q0-6-3-9',1.8)+
+      path('M30 184h40v2H30Zm52 0h3v5h-3Z')),
+    floristStems:ink('lake',
+      inkLine('M100 179Q92 120 52 85m48 94q15-73 43-110m-43 110q-9-55-6-111m6 111q13-51 33-66',4)+
+      path('M75 116q-25 2-36-20 26 1 36 20Zm8 12q2-20 14-27-1 21-14 27Zm37-13q12-23 30-22-8 19-30 22Zm-18 33q-14-18-12-27 13 9 12 27Z')+
+      cut('M52 103q12 8 19 11-11-3-19-11Zm78 2q8-7 13-8-5 1-13 8Z')+
+      type(23,42,18,'Late Blooms',serif+' font-style="italic" font-weight="bold"')+
+      type(24,53,5.6,'CUT FLOWERS AFTER SIX',mono+' letter-spacing=".9"')),
+    floristHeads:ink('rust',
+      flower(51,82,1.05,-19)+bellflower(95,72,.78,11)+bellflower(143,72,.97,29)+
+      flower(127,116,.88,-5)+
+      path('M73 92q5-4 10-1-4 6-10 1Zm72 26q7 1 8 7-7-1-8-7Z')),
+    floristWrap:ink('blue',
+      '<path fill-rule="evenodd" d="M37 102l42 17 43-12 38-20-19 53-29 49-13-7-8 10-36-55Z M61 118l36 39-19-33Z M114 130l26-24-12 24-20 13Z M98 169l29-24-5 8-21 20Z"/>'+
+      cut('M95 161l-25-35 28 32Zm10 17 23-39 2-2-22 43Z')+
+      path('M92 177q-10-10-15-3 5 9 15 8l-13 11 3 2 15-13 9 14 3-2-9-14q19 12 23 3-4-7-23-5Z')+
+      inkLine('M24 207h84m14 0h41',1)+type(24,201,5.6,'PAPER FOR ONE BUNCH',mono+' letter-spacing=".7"')),
+    sleeveJacket:ink('rust',
+      path('M23 61h146v124H23Z')+
+      cut('M29 68l19-2-18 6Zm129 103h5v9h-13l8-2Z')+
+      '<g fill="'+PAPER+'">'+type(31,81,8,'COUNTER CUTS',mono+' letter-spacing="1"')+type(30,171,11,'SIDE B',serif+' font-weight="bold"')+'</g>'+
+      type(23,46,14,'After Midnight',serif+' font-style="italic" font-weight="bold"')+
+      type(23,197,5.8,'A FORTY-FIVE FOR THE WALK HOME',mono+' letter-spacing=".4"')),
+    sleeveDisc:ink('blue','<path fill-rule="evenodd" d="M154 121a55 55 0 1 1-110 0a55 55 0 1 1 110 0Z M90 118a7 7 0 1 0 14 0a7 7 0 1 0-14 0Z"/>'+
+      cut('M62 96q13-25 42-26-29 4-39 27Zm3 4q9-21 28-25-17 7-25 25Zm69 47q-12 17-29 18 16-4 26-19Zm3 3q-15 21-37 20 22-3 34-21Z')+
+      path('M144 183h23v3h-23Zm7 6h16v1h-16Z')),
+    // Ordinary numbered centre label. The ink numerals establish upright orientation.
+    sleeveSpider:'<rect x="78" y="107" width="42" height="25" rx="7"/>'+
+      '<path d="M93 113l-6 8v2h8m-2-10v14m17-14h-7l-1 6h4q5 0 5 4t-5 4h-4" fill="none" stroke="#203b51" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>',
+    // A baggage-room waybill. The cancelling wheel really breaks the border:
+    // its ink, not its bounding box, has to print last.
+    parcelForm:ink('blue',
+      inkLine('M24 42H154L170 58V193H24ZM30 47H151M30 186H164M24 122H170M24 125H170M35 151H156M35 175H108',1.8)+
+      path('M30 63h7v42h-7zM41 63h3v42h-3zM48 63h3v42h-3zM29 34h39v3H29Z')+
+      type(57,61,6,'NORTH YARD BAGGAGE OFFICE',mono+' letter-spacing=".6"')+
+      type(54,93,33,'PARCEL',serif+' font-style="italic" font-weight="bold" textLength="106" lengthAdjust="spacingAndGlyphs"')+
+      type(56,107,7,'EXPRESS   •   WAYBILL  12',mono)+
+      type(34,137,6,'CONSIGNEE',mono)+type(35,148,10,'M. Bell, Station Road',serif+' font-style="italic"')+
+      type(34,165,6,'ROUTE',mono)+type(75,171,10,'via Larch',serif+' font-style="italic"')+
+      circle(159,54,2.2)+type(118,183,6,'STUB  068',mono)),
+    parcelCancel:ink('rust','<g transform="rotate(-13 105 118)">'+
+      inkLine('M127 107c12-6 20 7 34 1m-33 5c10-4 21 7 34 2m-34 5c11-4 21 7 31 2m-31 5c10-4 18 6 26 3',2.3)+
+      '<circle cx="102" cy="116" r="25.5" fill="none" stroke="currentColor" stroke-width="3"/>'+
+      inkLine('M83 108q18-21 37-2M83 124q15 20 32 7M81 111h39m-38 10h37',1.2)+
+      type(102,119,8,'17·40',mono+' text-anchor="middle" font-weight="bold"')+
+      path('M97 102l3-6 3 6Zm10 26h5v2h-5Z')+'</g>'),
+    // The coloured water is behind an enamel gauge. The key numerals and
+    // knife-edge waterline cross the staff; hiding them is a different print.
+    gaugeWater:path('M24 115q19-7 37 0t43-1t34 4q19 4 30-2v59q-19 7-38 0t-40 1t-39-1q-18-5-27-1Z')+
+      cut('M29 130q19-6 34 0q-18-2-34 3Zm79 23q18-8 43-3q-19-1-43 6Zm-62 10q16-6 32-1q-17-2-32 4Zm78-31q15-4 29-1q-15 0-29 4Z')+
+      path('M24 179q14-4 30 1l-17-1-13 3Zm105-1q15 4 37-1l-1 3q-22 4-36-2Z'),
+    gaugeStaff:path('M79 51l5-5h17l4 5v131l-5 5H79Z')+
+      cut('M82 58h11v3H82Zm0 10h6v2h-6Zm0 10h11v3H82Zm0 10h6v2h-6Zm0 10h11v3H82Zm0 10h6v2h-6Zm0 10h11v3H82Zm0 10h6v2h-6Zm0 10h11v3H82Zm0 10h6v2h-6Zm0 10h11v3H82Zm0 10h6v2h-6Z')+
+      '<g fill="'+PAPER+'">'+circle(97,52,1.4)+circle(97,178,1.4)+'</g>',
+    gaugeReadings:ink('blue',type(23,40,18,'Low Water',serif+' font-style="italic" font-weight="bold"')+
+      type(23,51,5.6,'BEND SURVEY / STATION 4',mono+' letter-spacing=".3"')+
+      type(94,81,8,'3',mono+' font-weight="bold"')+type(94,101,8,'2',mono+' font-weight="bold"')+
+      type(94,121,8,'1',mono+' font-weight="bold"')+type(94,141,8,'0',mono+' font-weight="bold"')+
+      path('M61 111l12 4-12 4v-3H31v-2h30ZM105 115l10-4v3h23v2h-23v3Z')+
+      type(122,108,6,'06:15',mono)+inkLine('M23 192h146',.9)+
+      type(23,203,6,'ALDER BEND',mono+' letter-spacing="1"')+type(170,203,6,'L.W. / 13',mono+' text-anchor="end"')),
+    // Two foreground blocks never meet. The track's wires cross each one.
+    tramLine:ink('blue',type(22,45,20,'Last tram',serif+' font-style="italic" font-weight="bold"')+
+      type(23,57,5.8,'NORTH LOOP  /  NIGHT SERVICE',mono+' letter-spacing=".65"')+
+      inkLine('M20 95l151-30M20 99l151-29M28 154l139-28M31 160l137-29M24 168l146 14m-137-8 132 15',2)+
+      path('M36 149l4-1 8 11-4 1Zm20-4 4-1 8 10-5 2Zm22-5 4-1 8 11-5 1Zm21-4 4-1 8 11-5 1Zm21-5 4-1 8 11-4 1Zm20-4 4-1 7 10-4 1Z')+
+      type(23,205,6,'GATE C',mono+' font-weight="bold"')+type(169,205,6,'TRANSFER / 14',mono+' text-anchor="end"')),
+    tramCar:ink('rust',inkLine('M68 104l19-23 21 11-16 12m-13-20 16-4',2.6)+
+      path('M37 113l82-18 19 5q7 3 9 13l3 13-22 11-86 18-5-5Zm-4-1 4-5 82-18 17 6-17-1Z')+
+      circle(57,151,5)+circle(116,138,5)+
+      cut('M43 117l9-2 1 12-9 2Zm14-3 10-2 1 12-10 2Zm15-3 10-2 1 12-10 2Zm16-3 10-2 1 12-10 2Zm16-4 10-2 2 12-10 2Zm19-3 12 3 3 11-12 1Zm17 5 2 2 2 7-3 1ZM44 136l73-16v2l-73 16ZM130 125l14-6 1 2-14 6Z')+
+      path('M145 123l7-1v3l-6 2Z')),
+    // This die is bilaterally symmetric about paper x=108 (one pin step to
+    // the right of centre), but NOT about its mounting pin or a horizontal axis.
+    tramTransfer:path('M59 165h98v6q-7 3 0 7v7q-7 4 0 8v4H59v-4q7-4 0-8v-7q7-4 0-7Z')+
+      cut('M65 169h86v1H65Zm0 22h86v2H65Zm11-14 5-4 5 4-5 3Zm54 0 5-4 5 4-5 3ZM91 184l4-5 4 5-4 3Zm26 0 4-5 4 5-4 3ZM103 176l5-5 5 5-5 6Z'),
+    flywayA:swiftAt(west),flywayB:swiftAt(east),
+    flywayMoon:circle(93,111,35)+
+      path('M18 53h27v1H18Zm0 4h15v1H18Zm133 108h25v1h-25Zm8 4h17v1h-17ZM26 170q26-12 50-8q-24 0-50 10Zm63-6q31-11 64-6q-37-1-64 9Z')+
+      '<text x="22" y="47" font-family="monospace" font-size="6" letter-spacing="1.2">NORTH PASS / 11</text>'+
+      '<text x="22" y="194" font-family="Georgia,serif" font-style="italic" font-weight="bold" font-size="25" letter-spacing="1.8">Flyway</text>'+
+      '<text x="23" y="206" font-family="monospace" font-size="5.3" letter-spacing="1.2">EVENING MIGRATION SURVEY</text>',
+    sun:circle(115,84,47)+path('M68 86h-13v-2h13M149 118h28v2h-28M105 40v-13h2v13'),
+    heron:path('M33 178Q37 144 63 128Q78 118 90 114Q98 107 85 100Q69 92 70 79Q73 66 93 67L123 71L140 83L102 78Q83 76 81 81Q80 86 98 92Q114 100 110 115Q107 123 96 131Q83 146 74 155Q58 172 33 178ZM72 150L76 151L62 198H58ZM61 155L65 155L52 198H48ZM43 199H116L107 202H35ZM53 205H93L90 208H47Z')+
+      cut('M47 164Q60 146 79 137L75 145Q65 151 47 164ZM91 73a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0')+
+      path('M120 198Q122 168 136 153Q129 170 125 198ZM128 198Q140 174 151 175Q143 180 133 198ZM115 200Q111 178 102 172Q107 182 110 200Z'),
+    swell:path('M24 133Q52 99 91 124Q122 141 153 118L167 118Q154 164 120 172Q86 182 62 162Q40 145 24 161ZM26 171Q43 155 62 172Q90 191 122 181L102 191Q68 196 47 178L27 183Z')+
+      cut('M45 141Q68 128 92 143Q112 155 134 149Q118 163 94 154Q67 139 45 141Z'),
+    moon:path('M127 52Q153 56 157 79Q163 107 137 120Q106 135 90 107Q114 117 130 98Q149 78 127 52Z')+
+      path('M79 69h13v2H79zM86 63h2v14h-2zM154 44h12v2h-12zM159 39h2v12h-2zM60 102h7v2h-7z'),
+    train:path('M24 135H93V158H24ZM95 126H107V119H120V126H137L151 140V158H95ZM30 129h50v4H30zM151 151h12v5h-12z')+
+      circle(40,160,8)+circle(79,160,8)+circle(110,160,8)+circle(137,160,8)+cut('M102 133H117V143H102ZM121 133H134L141 143H121ZM31 140H86V145H31Z'),
+    peaks:path('M23 127L73 58L93 88L122 49L164 150H23Z')+cut('M57 80L73 58L90 82L76 78L69 86ZM103 75L122 49L142 77L124 70L118 82Z')+
+      path('M25 172H163V175H25ZM34 180H161V182H34ZM42 186H130V188H42Z'),
+    steam:path('M104 118Q99 108 111 103Q126 99 126 94Q128 90 122 86Q145 82 147 93Q149 104 130 109Q119 115 117 130H107Z')+
+      circle(152,79,4)+circle(143,74,3),
+    fox:path('M35 137Q20 115 31 99Q43 125 65 122L87 114L97 83L113 96L130 78L133 109L158 119L138 131L118 128L114 148L132 165L120 170L102 156L95 155L78 173L66 173L69 152Q49 151 35 137Z')+
+      cut('M33 102Q47 130 66 125Q55 138 45 140Q30 129 33 102ZM118 119L140 127L152 120L138 123ZM120 112L126 110L126 115Z'),
+    meadow:path('M17 181Q78 151 174 174L166 180L139 183L173 188Q102 205 29 192ZM34 179Q34 161 43 152L39 179ZM144 175Q145 150 161 142Q150 156 150 175ZM139 175Q132 156 121 156L134 177Z'),
+    halo:circle(97,101,57)+path('M21 69H31V71H21ZM25 65H27V75H25ZM151 82H163V84H151ZM156 77H158V89H156Z'),
+    branch:path('M33 55Q107 68 154 146L147 149Q105 81 30 62ZM69 67Q53 41 80 38Q93 45 69 67ZM94 82Q95 51 115 48Q126 67 94 82ZM112 97Q128 78 151 89Q142 108 112 97ZM125 117Q105 137 95 116Q112 106 125 117Z'),
+    fruit:circle(74,96,18)+circle(108,118,20)+circle(142,145,17)+path('M67 168h37v3H67ZM59 174h44v2H59Z'),
+    blossom:path('M51 105c-9-12 1-17 7-9c1-12 13-12 12 0c11-4 16 7 5 10c3 11-8 15-13 5c-8 8-17 1-11-6ZM106 157c-10-8-2-15 5-10c0-12 11-12 12-1c8-4 15 5 6 10c4 8-4 14-11 7c-7 6-15 1-12-6Z'),
+    coast:path('M18 178Q38 161 58 159L64 146L98 146L105 159L157 172L176 188L165 195H22ZM25 200h134v3H25zM57 207h92v2H57z')+
+      cut('M33 184Q67 170 104 176L102 179Q70 175 40 185Z'),
+    tower:path('M72 158L78 96H99L107 158ZM75 96L77 83H101L103 96ZM74 81L89 69L105 81Z')+
+      cut('M85 85h10v7H85zM84 143h10v15H84zM79 108h21v7H79zM77 126h25v6H77z'),
+    beam:path('M90 88L176 54L168 83L90 93ZM77 86L28 72L30 90L77 93Z')+
+      circle(133,53,3)+circle(144,45,2),
+    // The band must sit behind the sail, and the spars must print over the sail.
+    gust:path('M16 72Q47 51 75 58L112 72Q141 81 175 54L173 82Q141 103 111 92L74 79Q47 71 16 93ZM18 105Q49 89 78 98L111 111Q144 119 173 102L171 109Q141 127 109 118L76 106Q44 98 17 112Z')+
+      path('M29 132h23v3H29zM35 139h10v2H35zM150 125h16v2h-16z'),
+    kite:path('M98 32L150 78L110 147L55 88Z')+
+      cut('M66 85L97 45L89 75ZM114 102L139 80L116 123Z')+
+      path('M46 63h17v3H46zM40 70h11v2H40z'),
+    rigging:path('M97 33L101 36L113 144L109 147ZM56 86L148 76L150 79L58 90Z')+
+      '<path d="M110 145C125 166 86 173 96 185S127 196 120 211" fill="none" stroke="#203b51" stroke-width="3" stroke-linecap="round"/>'+
+      path('M117 157L133 153L127 164ZM99 173L81 167L88 180ZM107 190L124 181L122 194Z')+
+      circle(104,83,4),
+    // Both spot inks overlap the façade, but never each other.
+    marketFacade:path('M35 180V92H62V62H78V42H129V57H139V87H158V180H171V185H21V180Z')+
+      circle(104,86,25)+
+      cut('M69 63h5v14h-5ZM135 94h12v13h-12ZM135 112h12v5h-12ZM54 147h24v33H54Zm29 0h30v15H83Zm43 0h17v33h-17Z')+
+      path('M28 193h120v3H28Zm18 9h107v2H46Zm-24 6h53v2H22Z'),
+    marketClock:circle(104,86,19)+
+      cut('M102 70H106V73H102ZM117 84H120V88H117ZM102 99H106V102H102ZM88 84H91V88H88ZM102 84L112 77L114 80L107 87L110 94L107 96L101 87Z'),
+    marketAwning:path('M32 119H154L163 137Q154 145 145 137Q136 145 127 137Q118 145 109 137Q100 145 91 137Q82 145 73 137Q64 145 55 137Q46 145 37 137Q28 144 22 136Z')+
+      cut('M47 121h5l-6 15h-5ZM73 121h5l-4 15h-5ZM101 121h5l-1 15h-5ZM128 121h5l2 15h-5Z')+
+      path('M150 151H169V163H150ZM163 146h2v5h-2Z')+
+      cut('M154 155h11v2h-11Z'),
+    // The emulsion is a single perforated silhouette. Do not paint the
+    // windows paper-coloured: both lower inks must show *through* them.
+    cinemaMoon:circle(99,105,47)+
+      cut('M109 65Q129 70 136 90Q126 78 111 77ZM73 91q7-5 12 1q-5 6-12-1ZM112 133q9-8 15-5q-5 9-15 5Z')+
+      path('M49 65l3-7 2 6 6 2-7 2-2 6-2-6-5-1ZM128 47l3-5 1 5 5 1-5 2-1 4-2-4-4-2Z')+
+      circle(135,53,1.6),
+    cinemaComet:'<g transform="translate(0 8)">'+path('M20 158Q63 124 111 99Q126 88 137 88Q149 88 147 98Q145 107 131 112Q96 122 32 166Q56 141 87 122Q59 134 20 158Z')+
+      path('M36 173Q71 143 96 133Q65 152 40 173ZM17 166l11-9-4 7Z')+
+      cut('M133 95q8-5 9-1q1 4-6 6q-6 0-3-5Z')+'</g>',
+    cinemaFilm:'<g transform="rotate(8 96 120)"><path fill-rule="evenodd" d="M18 86H174V105l-5 4 5 5V151H18Z '+
+      'M28 98h58v40H28Z M95 98h68v40H95Z '+
+      Array.from({length:11},(_,i)=>'M'+(23+14*i)+' 89h7v5h-7Z M'+(23+14*i)+' 143h7v5h-7Z').join(' ')+'"/></g>'+
+      // A clipped tail and an off-centre frame division identify the feed direction.
+      path('M31 183h26v2H31Zm0 6h17v2H31Zm31-6h3v8h-3Zm5 0h1v8h-1Zm3 0h3v8h-3Z'),
+    danceSteps:danceSole+'<g transform="rotate(180 '+(96+12*danceHalfTurn[0])+' '+(120+12*danceHalfTurn[1])+')">'+danceSole+'</g>',
+    danceFloor:path('M42 51L102 31L155 102L162 145L131 192L57 196L33 139Z')+
+      cut('M42 86L120 56L123 60L41 92ZM39 103L129 67L132 71L38 109ZM35 121L140 81L142 85L35 127ZM34 139L149 95L152 99L36 144ZM39 152L155 109L156 113L42 157ZM47 166L158 124L159 128L50 170ZM54 179L160 139L161 143L57 184Z'),
+    danceType:'<g transform="rotate(-7 96 173)">'+
+      path('M20 175H149L145 208H20Z')+
+      '<text x="27" y="194" fill="'+PAPER+'" font-family="Georgia,serif" font-size="17.5" font-weight="bold" letter-spacing=".5">CROSS STEP</text>'+
+      '<text x="27" y="202" fill="'+PAPER+'" font-family="monospace" font-size="5.7" letter-spacing="1">FRIDAY • THE ASH ROOM</text></g>'+
+      path('M145 47l9-15v10l12-4-9 8 5 7-10-3-5 9ZM44 71l-8-7 6 2 3-7 1 8 5 2-6 1Z')+
+      '<path d="M88 92q13-1 20 15t15 9m-1 -4l3 4-5 3" stroke="'+colors.rust+'" stroke-width="2" stroke-linecap="round" fill="none"/>'
+  };
+  // The artwork is authored in final page coordinates. Each plate’s registration data
+  // describes how its physical origin differs from the page, allowing different puzzles.
+  const p=(id,name,color,want={},start={})=>({id,name,color:colors[color],want:{x:0,y:0,r:0,f:false,...want},start:{x:0,y:0,r:0,f:false,...start}});
+  const jobs=[
+    {id:'heron',title:'Marsh Heron',issue:'01',subtitle:'Wildlife proof / two inks',intro:'One plate is out of register. Move the orange plate until its sun sits where it belongs.',tip:'Use the dashed grid or nudge buttons. The blue plate is already lined up.',plates:[
+      p('sun','Sun','rust',{}, {x:-1,y:1}),p('heron','Heron','blue')], order:[['sun','heron']]},
+    {id:'tide',title:'Moon Tide',issue:'02',subtitle:'Harbour circular / two inks',intro:'One plate was mounted backwards. The crescent on the reference shows which way round it goes.',tip:'Mirror changes left and right. Moving the plate does not change which way the crescent faces.',plates:[
+      p('moon','Crescent','gold',{x:1,f:true},{x:0}),p('swell','Swell','blue',{y:-1},{y:-1})],order:[]},
+    {id:'switchback',title:'Switchback',issue:'03',subtitle:'Railway broadside / three inks',intro:'The train should pass in front of the mountains. Stack the plates to keep the carriage visible.',tip:'The plate marked “Printed last” sits on top. Moving a plate up in the stack does not move it on the paper.',plates:[
+      p('train','Carriage','blue'),p('steam','Steam','gold',{f:true},{f:false,y:-1}),p('peaks','Summits','lake',{y:1},{y:1})],order:[['peaks','train'],['steam','train']]},
+    {id:'fox',title:'Fox at Dusk',issue:'04',subtitle:'Woodland study / three inks',intro:'Rebuild the separations for this wildlife print. Check the moon, then look at the fox’s nose and paws.',tip:'Turn rotates a plate a quarter turn at a time. Turn and Mirror are independent.',plates:[
+      p('fox','Fox','rust',{r:0,f:true},{r:1}),p('meadow','Grass','lake',{x:1,y:0},{x:1,y:-1}),p('halo','Moon','pink',{y:1},{y:1})],order:[['halo','fox'],['fox','meadow']]},
+    {id:'orchard',title:'Night Orchard',issue:'05',subtitle:'Growers’ print / three inks',intro:'The fruit and paper blossoms overlap the branch. This edition needs a careful stack as well as exact alignment.',tip:'Use the small registration marks while nudging. Study which ink is visible where two shapes cross.',plates:[
+      p('fruit','Fruit','rust',{x:1,y:-1,r:3},{x:-1,y:0,r:3}),p('blossom','Blossoms','gold',{f:true,y:0},{y:0,f:false}),p('branch','Branch','violet',{x:-1,r:1},{x:0,r:0})],order:[['branch','fruit'],['fruit','blossom']]},
+    {id:'lighthouse',title:'Last Light',issue:'06',subtitle:'Coast station / three inks',intro:'Finish the coast station’s last order. Find the beacon, keep the tower crisp, then bring in the land.',tip:'The beam needs to vanish behind the lantern and emerge on the other side. Watch the coastline along the foot of the tower.',plates:[
+      p('tower','Tower','blue',{x:1,y:-1,r:1},{x:0,y:0,r:0}),p('coast','Headland','lake',{x:0,y:-1,f:true},{x:0,y:0,f:false}),p('beam','Beacon','gold',{x:-1,y:1,r:2},{x:0,y:0,r:1,f:true})],order:[['beam','tower'],['tower','coast']]},
+    {id:'kite-weather',title:'Kite Weather',issue:'07',subtitle:'Seafront festival / three inks',intro:'A gust, a paper sail, and the rigging. All three plates slipped, and the festival print came out backwards in the stack.',tip:'Check where the wind disappears at the paper edge and where the dark spars cross the sail. The loose ribbons make a good landmark.',plates:[
+      p('rigging','Rigging','blue',{x:0,y:1,r:0},{x:1,y:0,r:3,f:true}),
+      p('kite','Paper sail','gold',{x:1,y:-1,r:1},{x:0,y:0,r:2}),
+      p('gust','Wind band','lake',{x:-1,y:0,f:true},{x:0,y:1,f:false})],order:[['gust','kite'],['kite','rigging']]},
+    {id:'market-clock',title:'Market Clock',issue:'08',subtitle:'Market opening / three inks',intro:'Restore the market hall’s opening-day print. The clock and striped awning have both slipped off their stonework.',tip:'Watch the clock hands and the sign at the awning’s right edge. The two spot inks never overlap each other.',plates:[
+      p('marketAwning','Awning','rust',{y:1,r:3,f:true},{x:2,y:-1,r:1}),
+      p('marketFacade','Façade','blue',{x:1,f:true},{x:-1,y:1,r:3,f:true}),
+      p('marketClock','Clock face','gold',{x:-1,y:-1,r:2},{y:1,r:1,f:true})],
+      order:[['marketFacade','marketAwning'],['marketFacade','marketClock']]},
+    {id:'lunar-matinee',title:'Lunar Matinee',issue:'09',subtitle:'16 mm film society / three inks',intro:'A hand-tinted comet travels across two frames of a borrowed film reel. Return the society’s print to its signed proof.',tip:'Compare the comet on either side of the frame divider. Small sprocket holes are windows too, not cream ink.',plates:[
+      p('cinemaComet','Comet','rust',{x:1,f:true},{x:-1,y:1,r:3}),
+      p('cinemaFilm','Film strip','blue',{x:-1,y:1,r:1},{y:-1,r:1,f:true}),
+      p('cinemaMoon','Moon','gold',{x:1,y:-1,r:1},{x:1,y:1})],
+      order:[['cinemaMoon','cinemaComet'],['cinemaComet','cinemaFilm']]},
+    {id:'cross-step',title:'Cross Step',issue:'10',subtitle:'Dance hall broadside / three inks',intro:'Two shoe prints, cut into opposite ends of one carving. The hall wants both steps on the beat.',tip:'The two blue shoes trade places with a half-turn. The pin is off-centre, so check where both heels land after a turn.',plates:[
+      {...p('danceSteps','Footprints','blue',{r:3,f:true},{x:2,r:0,f:true}),halfTurnAt:danceHalfTurn},
+      p('danceFloor','Dance floor','gold',{x:-1,y:1},{x:1,r:3}),
+      p('danceType','Hall lettering','rust',{y:1},{y:-1,f:true})],
+      order:[['danceFloor','danceSteps'],['danceFloor','danceType']]},
+    {id:'flyway',title:'Flyway',issue:'11',subtitle:'Migration survey / two inks, three blocks',intro:'Two swifts cross the evening moon. The survey printer cut one bird and used it twice.',tip:'Either blue block can print either bird. Look for the wing that disappears behind the moon and the wing that stays dark.',plates:[
+      p('flywayA','Swift A','blue',west,{x:0,y:1,r:3}),
+      p('flywayB','Swift B','blue',east,{x:-1,y:-2,r:3}),
+      p('flywayMoon','Survey moon','rust',{x:-1,y:1,r:1,f:true},{x:1,y:0,r:2})],
+      interchangeable:['flywayA','flywayB'],order:[['flywayA','flywayMoon'],['flywayMoon','flywayB']]},
+    {id:'parcel-label',title:'Parcel Label',issue:'12',subtitle:'Baggage-room waybill / two inks',intro:'One parcel for the evening train. The office kept a proof of the last label in the drawer.',tip:'The cancellation runs across the double rule. A patch of missing ink changes which mark looks freshly stamped.',plates:[
+      p('parcelCancel','Cancel wheel','rust',{x:1,r:3},{x:-1,y:1,r:2,f:true}),
+      p('parcelForm','Waybill','blue',{x:-1},{y:-1})],order:[['parcelForm','parcelCancel']]},
+    {id:'river-gauge',title:'River Gauge',issue:'13',subtitle:'Alder Bend / survey field sheet',intro:'Produce the dawn reading for the river log. The field office files the print, not the measurement.',tip:'Read the edges at the waterline. A pale notch belongs to the enamel, not the water; a dark reading crosses the enamel.',plates:[
+      p('gaugeReadings','Survey key','blue',{x:1,y:-1,r:3},{y:1,r:2}),
+      p('gaugeStaff','Enamel staff','gold',{x:-1,y:1,f:true},{x:1,r:3,f:true}),
+      p('gaugeWater','River','lake',{y:-1,r:1},{x:1,y:1,f:true})],
+      order:[['gaugeWater','gaugeStaff'],['gaugeStaff','gaugeReadings']]},
+    {id:'last-tram',title:'Last Tram',issue:'14',subtitle:'North Loop / night transfer',intro:'A transfer for the last car out. The conductor punched the coupon before the tracks went quiet.',tip:'The coupon has no writing. Compare the holes rather than the edge of the block.',plates:[
+      p('tramCar','Night car','rust',{y:1,r:1,f:true},{x:-2,y:2,r:2}),
+      {...p('tramTransfer','Fare punch','gold',{y:-1,r:1},{x:2,y:1,r:3}),mirrorAxisX:1},
+      p('tramLine','North Loop','blue',{x:-1,r:3},{x:1,y:-1,r:1,f:true})],
+      order:[['tramLine','tramCar'],['tramLine','tramTransfer']]},
+    {id:'shadow-show',title:'Shadow Show',issue:'15',subtitle:'The Lantern Room / theatre bill',intro:'A paper hare takes a bow at the Lantern Room. Reprint the bill before the last performance.',tip:'The silhouette breaks the beam. Its cuff disappears at the wooden sill.',plates:[
+      p('puppetStage','Proscenium','blue',{x:1,r:3},{x:-1,y:1,r:1,f:true}),
+      p('puppetLight','Footlight','gold',{y:-1,f:true},{x:1,y:1,f:false}),
+      p('puppetHare','Shadow hand','rust',{x:-1,y:1,r:1},{y:-1,r:3})],order:[['puppetLight','puppetHare'],['puppetHare','puppetStage']]},
+    {id:'key-service',title:'Key Service',issue:'16',subtitle:'The all-night locksmith / shop card',intro:'One heavy key, one polished keyway. Match the locksmith’s shop card.',tip:'Both sides of the brass fitting are cut alike. The toothed edge of the key is not.',plates:[
+      p('keyCut','Cut key','rust',{x:-1,y:1,r:2},{x:1,y:0,r:3,f:true}),
+      p('keyBoard','Enamel sign','blue',{x:1,y:-1,r:1},{x:0,y:1,r:3,f:true}),
+      {...p('keyEscutcheon','Brass fitting','gold',{x:0,y:-1,r:3},{x:2,y:1,r:0,f:true}),mirrorAxisX:1}],order:[['keyBoard','keyEscutcheon'],['keyEscutcheon','keyCut']]},
+    {id:'soup-at-nine',title:'Soup at Nine',issue:'17',subtitle:'Supper counter / service slip',intro:'The night cook saves a copy of every special. Rebuild the counter print, down to the cut in the slip.',tip:'One open line in the order slip lets ink through. Its solid lines block the same ink.',plates:[
+      p('supperSlip','Order ticket','blue',{x:0,y:-1,r:1,f:true},{x:1,y:1,r:3}),
+      p('supperBowl','Soup bowl','rust',{x:-1,y:1,r:3},{x:1,y:0,r:1}),
+      p('supperCloth','Check cloth','lake',{x:1,r:2},{x:-1,y:-1,r:0,f:true})],order:[['supperCloth','supperBowl'],['supperBowl','supperSlip']]},
+    {id:'coin-laundry',title:'Coin Laundry',issue:'18',subtitle:'Self-service machines / service plate',intro:'Two machines share a single drum block. Restore the laundrette’s service plate.',tip:'Both drums are on the same block. A half turn exchanges them; watch the water sloshing in each window.',plates:[
+      p('washTag','Service tag','blue',{x:1,y:-1,r:2,f:true},{x:-1,y:1,r:0}),
+      p('washCabinet','Machine case','lake',{x:-1,y:1,r:3},{x:1,y:0,r:1,f:true}),
+      {...p('washDrums','Twin drums','gold',{x:1,y:0,r:1},{x:-2,y:2,r:2}),halfTurnAt:[0,0]}],order:[['washDrums','washCabinet'],['washCabinet','washTag']]},
+    {id:'late-blooms',title:'Late Blooms',issue:'19',subtitle:'Station flower stall / wrapping sheet',intro:'The last bouquet is wrapped for the train home. Register the flower stall’s three blocks.',tip:'Some petals disappear under folded paper. Others show through the slits where the wrapper doubles back.',plates:[
+      p('floristWrap','Paper cone','blue',{x:-1,y:0,r:2,f:true},{x:1,y:-1,r:3}),
+      p('floristHeads','Flower heads','rust',{x:1,y:1,r:3},{x:-1,y:-1,r:1,f:true}),
+      p('floristStems','Cut stems','lake',{y:-1,r:1,f:true},{x:-1,y:1,r:3,f:true})],order:[['floristStems','floristHeads'],['floristHeads','floristWrap']]},
+    {id:'midnight-forty-five',title:'After Midnight',issue:'20',subtitle:'Counter Cuts / seven-inch single',intro:'File the final forty-five in its paper jacket. The numbered center label is printed as a separate ink.',tip:'Center the 45 label on the record and turn it upright.',plates:[
+      p('sleeveSpider','45 label','gold',{y:-1,r:1},{x:-2,y:2,r:1,f:true}),
+      p('sleeveDisc','Groove plate','blue',{x:-1,y:1,r:1,f:true},{x:1,y:-1,r:2}),
+      p('sleeveJacket','Paper jacket','rust',{x:1,y:-1,r:2},{x:-1,y:1,r:3,f:true})],order:[['sleeveJacket','sleeveDisc'],['sleeveDisc','sleeveSpider']]}
+  ];
+  function newProof(job){
+    return {stack:job.plates.map(q=>q.id),plates:Object.fromEntries(job.plates.map(q=>[q.id,{...q.start}])),moves:0};
+  }
+  const bounded=x=>Math.max(-2,Math.min(2,x));
+  function apply(proof,id,op,val){
+    if(!Object.hasOwn(proof.plates,id))return false;
+    const t=proof.plates[id];
+    if(op==='order'){
+      const i=proof.stack.indexOf(id),j=Math.max(0,Math.min(proof.stack.length-1,i+Math.sign(val)));
+      if(i===j)return false;
+      [proof.stack[i],proof.stack[j]]=[proof.stack[j],proof.stack[i]];
+    }else if(op==='place'){
+      const [x,y]=val.map(n=>bounded(Math.trunc(n)));
+      if(t.x===x&&t.y===y)return false;
+      t.x=x;t.y=y;
+    }else if(op==='turn')t.r=(t.r+1)%4;
+    else if(op==='mirror')t.f=!t.f;
+    else return false;
+    proof.moves++;
+    return true;
+  }
+  function targetProof(job){
+    const stack=[];
+    for(let pass=0;pass<10&&stack.length<job.plates.length;pass++){
+      for(const q of job.plates){
+        if(!stack.includes(q.id)&&!job.order.some(([a,b])=>b===q.id&&!stack.includes(a)))stack.push(q.id);
+      }
+    }
+    return {stack,plates:Object.fromEntries(job.plates.map(q=>[q.id,{...q.want}])),moves:0};
+  }
+  function acceptedPoses(q){
+    const {want,halfTurnAt,mirrorAxisX}=q;
+    if(q.quarterTurnAt){
+      const [cx,cy]=q.quarterTurnAt,poses=[];
+      let {x,y,r}=want;
+      for(let i=0;i<4;i++){
+        if(x===bounded(x)&&y===bounded(y))poses.push({...want,x,y,r});
+        [x,y,r]=[cx-(y-cy),cy+(x-cx),(r+1)%4];
+      }
+      return poses;
+    }
+    if(mirrorAxisX!==undefined){
+      // Reflect the mounted plate across a vertical line on the *paper*.
+      // Reflect its pin and basis together, not just its mirror setting.
+      const x=2*mirrorAxisX-want.x;
+      return x===bounded(x)?[want,{...want,x,r:(4-want.r)%4,f:!want.f}]:[want];
+    }
+    if(!halfTurnAt)return [want];
+    // A half turn about the nominal pin sends the carving's centre to
+    // its reflection in that pin. Shift the pin twice the offset so the
+    // same artwork lands on the same paper, without requiring the same pose.
+    const x=2*halfTurnAt[0]-want.x,y=2*halfTurnAt[1]-want.y;
+    return x===bounded(x)&&y===bounded(y)?[want,{...want,x,y,r:(want.r+2)%4}]:[want];
+  }
+  const identity=id=>id;
+  // A physical die may take either printing role. Change its stacking
+  // constraints WITH its target pose: two swifts cannot share a landing.
+  const roles=job=>job.interchangeable?[identity,id=>{
+    const [a,b]=job.interchangeable;return id===a?b:id===b?a:id;
+  }]:[identity];
+  function checkLayout(job,proof,role){
+    let registration=0,orientation=0;
+    for(const q of job.plates){
+      const t=proof.plates[role(q.id)], poses=acceptedPoses(q);
+      const facing=poses.filter(p=>p.r===t.r&&p.f===t.f);
+      if(!facing.length)orientation++;
+      if(!(facing.length?facing:poses).some(p=>p.x===t.x&&p.y===t.y))registration++;
+    }
+    const stack=job.order.some(([a,b])=>proof.stack.indexOf(role(a))>proof.stack.indexOf(role(b)));
+    return {ok:!registration&&!orientation&&!stack,registration,orientation,stack};
+  }
+  function check(job,proof){
+    const cost=v=>v.registration+v.orientation+Number(v.stack);
+    return roles(job).map(role=>checkLayout(job,proof,role)).reduce((a,b)=>cost(b)<cost(a)?b:a);
+  }
+  // Plate adjustments commute with the stacking operations. A drag is scored
+  // in horizontal plus vertical grid steps, the same as keyboard nudges.
+  function minimumLayout(job,role){
+    const adjustments=job.plates.reduce((n,q)=>{
+      const {start}=job.plates.find(piece=>piece.id===role(q.id));
+      return n+Math.min(...acceptedPoses(q).map(want=>
+        Math.abs(want.x-start.x)+Math.abs(want.y-start.y)
+        +(want.r-start.r+4)%4+Number(want.f!==start.f)));
+    },0);
+    const start=job.plates.map(p=>p.id),queue=[[start,0]],seen=new Set([start.join('|')]);
+    for(const [stack,d] of queue){
+      if(job.order.every(([a,b])=>stack.indexOf(role(a))<stack.indexOf(role(b))))return adjustments+d;
+      for(let i=0;i+1<stack.length;i++){
+        const next=[...stack];[next[i],next[i+1]]=[next[i+1],next[i]];
+        const key=next.join('|');
+        if(!seen.has(key)){seen.add(key);queue.push([next,d+1]);}
+      }
+    }
+    throw new Error('Invalid press order: '+job.id);
+  }
+  function minimumMoves(job){return Math.min(...roles(job).map(role=>minimumLayout(job,role)));}
+  function restore(job,raw){
+    const fresh=newProof(job);
+    if(!raw||!Array.isArray(raw.stack)||raw.stack.length!==job.plates.length||new Set(raw.stack).size!==job.plates.length||!raw.stack.every(id=>Object.hasOwn(fresh.plates,id)))return fresh;
+    const output={...fresh,stack:[...raw.stack],moves:Math.max(0,Math.min(99999,Number.isInteger(raw.moves)?raw.moves:0))};
+    for(const id of output.stack){
+      const q=raw.plates?.[id];
+      if(q&&Number.isInteger(q.x)&&Number.isInteger(q.y)&&Number.isInteger(q.r)&&q.r>=0&&q.r<=3)output.plates[id]={x:bounded(q.x),y:bounded(q.y),r:q.r,f:q.f===true};
+    }
+    return output;
+  }
+  // The affine composition is T_current × inverse(T_reference). Its inverse
+  // explicitly reverses rotation before reflection, including translated pivots.
+  const t=(x,y)=>'translate('+x+' '+y+')';
+  const rot=r=>'rotate('+(r*90)+')';
+  const reflect=f=>'scale('+(f?-1:1)+' 1)';
+  function plateTransform(now,want){
+    return [t(96+now.x*12,120+now.y*12),rot(now.r),reflect(now.f),reflect(want.f),rot(-want.r),t(-96-want.x*12,-120-want.y*12)].join(' ');
+  }
+  function layer(q,now){
+    return '<g fill="'+q.color+'" transform="'+plateTransform(now,q.want)+'">'+art[q.id]+'</g>';
+  }
+  return {PAPER,colors,jobs,newProof,targetProof,apply,check,restore,layer,plateTransform,minimumMoves};
+});

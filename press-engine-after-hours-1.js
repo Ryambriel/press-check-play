@@ -35,7 +35,6 @@
   const bellflower=(x,y,s,r)=>'<g transform="translate('+x+' '+y+') rotate('+r+') scale('+s+')">'+
     path('M-16 -15Q-8 -13-3-7Q-4-15 1-22Q7-18 8-9L18-15Q20 0 13 5Q8 11 1 11Q-12 10-16-15Z')+
     cut('M-11-10q5 7 9 10-7-1-9-10Z')+'</g>';
-  const spiderArm='<path d="M91 111q-6-11 0-17q9-6 22 0l-4 6q-8-3-12 1l4 7-3 6Z"/>';
   const art={
     // After Hours. Six commissions left on the printshop counter at closing.
     // Holes in a block are genuine knockout contours, not paper paint.
@@ -120,9 +119,9 @@
     sleeveDisc:ink('blue','<path fill-rule="evenodd" d="M154 121a55 55 0 1 1-110 0a55 55 0 1 1 110 0Z M90 118a7 7 0 1 0 14 0a7 7 0 1 0-14 0Z"/>'+
       cut('M62 96q13-25 42-26-29 4-39 27Zm3 4q9-21 28-25-17 7-25 25Zm69 47q-12 17-29 18 16-4 26-19Zm3 3q-15 21-37 20 22-3 34-21Z')+
       path('M144 183h23v3h-23Zm7 6h16v1h-16Z')),
-    // One four-armed record adapter. Four clockwise poses genuinely print the
-    // same thing. The swept teeth have a handedness: a flip alone is not legal.
-    sleeveSpider:[0,90,180,270].map(a=>'<g transform="rotate('+a+' 96 120)">'+spiderArm+'</g>').join(''),
+    // Ordinary numbered centre label. The ink numerals establish upright orientation.
+    sleeveSpider:'<rect x="78" y="107" width="42" height="25" rx="7"/>'+
+      '<path d="M93 113l-6 8v2h8m-2-10v14m17-14h-7l-1 6h4q5 0 5 4t-5 4h-4" fill="none" stroke="#203b51" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>',
     // A baggage-room waybill. The cancelling wheel really breaks the border:
     // its ink, not its bounding box, has to print last.
     parcelForm:ink('blue',
@@ -321,8 +320,8 @@
       p('floristWrap','Paper cone','blue',{x:-1,y:0,r:2,f:true},{x:1,y:-1,r:3}),
       p('floristHeads','Flower heads','rust',{x:1,y:1,r:3},{x:-1,y:-1,r:1,f:true}),
       p('floristStems','Cut stems','lake',{y:-1,r:1,f:true},{x:-1,y:1,r:3,f:true})],order:[['floristStems','floristHeads'],['floristHeads','floristWrap']]},
-    {id:'midnight-forty-five',title:'After Midnight',issue:'20',subtitle:'Counter Cuts / seven-inch single',intro:'File the final forty-five in its paper jacket. The little adapter is a separate cut, just as on the original single.',tip:'The adapter has four identical swept arms. Any turn that lands them in the right place prints the same piece; a mirror reverses the sweep.',plates:[
-      {...p('sleeveSpider','45 adapter','gold',{x:1,y:0,r:2},{x:-2,y:2,r:1,f:true}),quarterTurnAt:[0,0]},
+    {id:'midnight-forty-five',title:'After Midnight',issue:'20',subtitle:'Counter Cuts / seven-inch single',intro:'File the final forty-five in its paper jacket. The numbered center label is printed as a separate ink.',tip:'Center the 45 label on the record and turn it upright.',plates:[
+      p('sleeveSpider','45 label','gold',{y:-1,r:1},{x:-2,y:2,r:1,f:true}),
       p('sleeveDisc','Groove plate','blue',{x:-1,y:1,r:1,f:true},{x:1,y:-1,r:2}),
       p('sleeveJacket','Paper jacket','rust',{x:1,y:-1,r:2},{x:-1,y:1,r:3,f:true})],order:[['sleeveJacket','sleeveDisc'],['sleeveDisc','sleeveSpider']]}
   ];
