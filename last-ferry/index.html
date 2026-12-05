@@ -1,25 +1,77 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#202f2b"><title>Last Ferry · Press Check</title><style>
-*{box-sizing:border-box}html{background:#ede4ce;color:#25352e;font:16px/1.35 Georgia,serif}body{margin:0}button{touch-action:manipulation;cursor:pointer;color:inherit;font:inherit}button:focus-visible,canvas:focus-visible,summary:focus-visible{outline:3px solid #ad411e;outline-offset:3px}button:disabled{cursor:default;opacity:.34}button{border-radius:1px}main{max-width:1000px;margin:auto;padding:clamp(12px,2.4vw,28px) clamp(12px,3.5vw,44px) 20px}.brand,.spec,.cap,.flag,.meter,.mini,.artmark,summary,.eyebrow{font:600 .69rem/1.35 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em}.head{border-top:6px solid #23372e;border-bottom:1px solid #77775e;display:flex;align-items:baseline;justify-content:space-between;padding:8px 0 6px;gap:12px}.brand{letter-spacing:.18em;color:inherit;text-underline-offset:3px}.cap,.spec{color:#5d604c}.intro{display:flex;align-items:end;justify-content:space-between;gap:16px;padding:13px 0 12px}h1{margin:0;font-size:clamp(2rem,5vw,3.5rem);line-height:1;letter-spacing:-.055em;font-weight:normal}p{margin:0}.intro p{max-width:370px;font-size:clamp(.94rem,1.8vw,1.04rem)}.well{position:relative;background:#243a33;border:1px solid #25372d;overflow:hidden}.artmark{position:absolute;top:11px;left:13px;color:#e6dabd;pointer-events:none;z-index:1}.well canvas{display:block;width:100%;height:clamp(258px,44svh,405px);cursor:grab;touch-action:none}.well canvas:active{cursor:grabbing}.viewbar{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #697667;color:#faf2d7;font-size:.83rem}.viewbar button{appearance:none;border:0;background:transparent;color:inherit;min-height:42px;padding:4px 12px}.viewbar .compare{font-weight:bold;border-right:1px solid #697667;padding-inline:15px}.viewbar .compare[aria-pressed=true]{background:#e5d3a5;color:#27392f}.orbits{display:flex;align-items:center}.orbits span{font:500 .62rem ui-monospace,monospace;text-transform:uppercase;letter-spacing:.05em}.orbits button{font-size:1.1rem;min-width:44px}.instrument{display:grid;grid-template-columns:1.02fr 1.05fr .88fr;gap:18px;padding:14px 0 10px;border-bottom:1px solid #aaa388}.cap{display:block;margin-bottom:7px}.platepick{display:flex;gap:4px;align-items:stretch}.platepick button{flex:1;border:1px solid #aba187;background:transparent;font:600 .8rem Georgia,serif;min-height:42px;padding:5px}.platepick button i{display:block;margin:auto auto 3px;width:16px;height:4px;background:var(--ink)}.platepick button[aria-pressed=true]{border-color:#263c30;box-shadow:inset 0 -2px #263c30;background:#f8efd9}.adjust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}.adjust button{background:#f3ead5;border:1px solid #b0a88f;min-height:42px;font-size:1.04rem;padding:1px}.adjust small{display:block;font:600 .62rem ui-monospace,monospace}.action{display:flex;align-items:stretch;gap:5px}.pull,.retry{flex:1;border:1px solid #273c30;background:#294535;color:#fff3cf;min-height:42px;font-weight:bold;padding:3px 8px;white-space:nowrap}.retry{border-color:#985b40;background:none;color:#72331f}.foot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:8px}.report{font-size:.94rem;min-height:1.5em}.report[data-state=miss]{color:#872d1e;font-weight:bold}.report[data-state=win]{color:#245333;font-weight:bold}.meter{flex-shrink:0}details{margin:8px 0;font-size:.93rem;max-width:640px}summary{cursor:pointer;line-height:2.1}details p{padding:5px 0}.best{font:500 .7rem ui-monospace,monospace;color:#646451}button:hover:not(:disabled){filter:brightness(.94)}[hidden]{display:none!important}@media(max-width:680px){main{padding:10px 12px 14px}.intro{display:block;padding:10px 0}.intro h1{margin-bottom:5px}.intro p{max-width:none}.instrument{grid-template-columns:1fr 1fr;gap:10px 12px}.proof{grid-column:1/-1;display:flex;align-items:center;gap:12px}.proof .cap{margin:0}.action{flex:1}.cap{font-size:.62rem;margin-bottom:4px}.well canvas{height:clamp(220px,36svh,340px)}.artmark{font-size:.57rem}.foot{margin-top:7px}.orbits span{font-size:.55rem}.viewbar button{padding-inline:7px;min-height:44px}.platepick button,.adjust button,.pull,.retry{min-height:44px}.spec{font-size:.58rem}}@media(max-width:390px){.intro p{font-size:.88rem}.instrument{gap:8px}.orbits span{display:none}.platepick button{font-size:.73rem}.meter{font-size:.59rem}}@media(max-height:560px) and (min-width:681px){.well canvas{height:220px}}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#202f2b"><title>Shadowbox Harbour · Press Check</title><style>
+*{box-sizing:border-box}html{background:#ede4ce;color:#25352e;font:16px/1.35 Georgia,serif}body{margin:0}button{touch-action:manipulation;cursor:pointer;color:inherit;font:inherit}button:focus-visible,canvas:focus-visible,summary:focus-visible{outline:3px solid #ad411e;outline-offset:3px}button:disabled{cursor:default;opacity:.34}button{border-radius:1px}main{max-width:1000px;margin:auto;padding:clamp(12px,2.4vw,28px) clamp(12px,3.5vw,44px) 20px}.brand,.spec,.cap,.flag,.meter,.mini,.artmark,summary,.eyebrow{font:600 .69rem/1.35 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em}.head{border-top:6px solid #23372e;border-bottom:1px solid #77775e;display:flex;align-items:baseline;justify-content:space-between;padding:8px 0 6px;gap:12px}.brand{white-space:nowrap;letter-spacing:.18em;color:inherit;text-underline-offset:3px}.cap,.spec{color:#5d604c}.intro{display:flex;align-items:end;justify-content:space-between;gap:16px;padding:13px 0 12px}h1{margin:0;font-size:clamp(2rem,5vw,3.5rem);line-height:1;letter-spacing:-.055em;font-weight:normal}p{margin:0}.intro p{max-width:370px;font-size:clamp(.94rem,1.8vw,1.04rem)}.well{position:relative;background:#243a33;border:1px solid #25372d;overflow:hidden}.artmark{position:absolute;top:11px;left:13px;color:#e6dabd;pointer-events:none;z-index:1}.well canvas{display:block;width:100%;height:clamp(258px,44svh,405px);cursor:grab;touch-action:none}.well canvas:active{cursor:grabbing}.viewbar{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #697667;color:#faf2d7;font-size:.83rem}.viewbar button{appearance:none;border:0;background:transparent;color:inherit;min-height:44px;padding:4px 12px}.viewbar .compare{font-weight:bold;border-right:1px solid #697667;padding-inline:15px}.viewbar .compare[aria-pressed=true]{background:#e5d3a5;color:#27392f}.orbits{display:flex;align-items:center}.orbits span{font:500 .62rem ui-monospace,monospace;text-transform:uppercase;letter-spacing:.05em}.orbits button{font-size:1.1rem;min-width:44px}.instrument{display:grid;grid-template-columns:1.02fr 1.05fr .88fr;gap:18px;padding:14px 0 10px;border-bottom:1px solid #aaa388}.cap{display:block;margin-bottom:7px}.platepick{display:flex;gap:4px;align-items:stretch}.platepick button{flex:1;border:1px solid #aba187;background:transparent;font:600 .8rem Georgia,serif;min-height:44px;padding:5px}.platepick button i{display:block;margin:auto auto 3px;width:16px;height:4px;background:var(--ink)}.platepick button[aria-pressed=true]{border-color:#263c30;box-shadow:inset 0 -2px #263c30;background:#f8efd9}.adjust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}.adjust button{background:#f3ead5;border:1px solid #b0a88f;min-height:44px;font-size:1.04rem;padding:1px}.adjust small{display:block;font:600 .62rem ui-monospace,monospace}.action{display:flex;align-items:stretch;gap:5px}.pull,.retry{flex:1;border:1px solid #273c30;background:#294535;color:#fff3cf;min-height:44px;font-weight:bold;padding:3px 8px;white-space:nowrap}.retry{border-color:#985b40;background:none;color:#72331f}.foot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:8px}.report{font-size:.94rem;min-height:1.5em}.report[data-state=miss]{color:#872d1e;font-weight:bold}.report[data-state=win]{color:#245333;font-weight:bold}.meter{flex-shrink:0}.counter{display:flex;align-items:center;gap:7px;flex-shrink:0}.undo{background:transparent;border:1px solid #a89c80;min-width:44px;min-height:44px;padding:0 5px;font-size:.76rem}.undo:hover:not(:disabled){background:#f5ead0}.foot{align-items:center}details{margin:8px 0;font-size:.93rem;max-width:640px}summary{cursor:pointer;line-height:2.1}details p{padding:5px 0}.best{font:500 .7rem ui-monospace,monospace;color:#646451}button:hover:not(:disabled){filter:brightness(.94)}[hidden]{display:none!important}@media(max-width:680px){main{padding:10px 12px 14px}.intro{display:block;padding:10px 0}.intro h1{margin-bottom:5px}.intro p{max-width:none}.instrument{grid-template-columns:1fr 1fr;gap:10px 12px}.proof{grid-column:1/-1;display:flex;align-items:center;gap:12px}.proof .cap{margin:0}.action{flex:1}.cap{font-size:.62rem;margin-bottom:4px}.well canvas{height:clamp(220px,36svh,340px)}.artmark{font-size:.57rem}.foot{margin-top:7px}.orbits span{font-size:.55rem}.viewbar button{padding-inline:7px;min-height:44px}.platepick button,.adjust button,.pull,.retry{min-height:44px}.spec{font-size:.58rem}}@media(max-width:390px){.intro p{font-size:.88rem}.instrument{gap:8px}.orbits span{display:none}.platepick button{font-size:.73rem}.meter{font-size:.59rem}}@media(max-height:560px) and (min-width:681px){.well canvas{height:220px}}
 @media(max-width:520px){.instrument{display:flex;flex-direction:column;gap:7px}.instrument>section{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;align-items:center}.instrument>section>.cap{margin:0}.platepick,.adjust,.action{width:100%}.adjust button{min-width:44px}.well canvas{height:clamp(205px,34svh,320px)}}@media(max-width:324px){.instrument>section{grid-template-columns:66px minmax(0,1fr);gap:5px}}
-</style></head><body><main><header class="head"><a href="../" class="brand" aria-label="Return to Press Check orders">PRESS CHECK</a><span class="spec">Proof room / Depth study 01</span></header><div class="intro"><h1>Last Ferry</h1><p>Three cut-paper plates, one harbour. Inspect the original, then match where each plate sits on the press.</p></div>
+.chapter{display:flex;gap:5px;padding:6px 0;border-bottom:1px solid #aaa388;overflow:auto}.chapter button{flex:1;min-height:44px;min-width:0;background:none;border:1px solid transparent;padding:4px 3px;white-space:nowrap;font:600 .76rem Georgia,serif}.chapter button[aria-current=true]{border-color:#6b6b55;background:#f7eed8}.chapter b{display:block;font:600 .59rem ui-monospace,monospace;color:#5c6050;letter-spacing:.07em}.chapter button.done b{color:#245333}.instrument{grid-template-columns:1.22fr 1.35fr .95fr}.instrument:has(#turn:not([hidden])) .adjust{grid-template-columns:repeat(5,minmax(0,1fr))}.note{padding:7px 0 0;font:.83rem/1.35 Georgia,serif;color:#51533f}.action{flex-wrap:wrap}.next{flex:1 0 100%;background:#ece2c4;border:1px solid #77745c;min-height:44px;font-weight:bold}.platepick button[data-linked=true] i{box-shadow:0 0 0 1px #fff,0 0 0 2px #897b60}.platepick button[data-rack="B"] i{outline:1px dashed #624329;outline-offset:3px}.platepick button[data-p="3"]{--ink:#c08541}.press-tag{color:#646451;font:.7rem ui-monospace,monospace}@media(max-width:680px){.instrument{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}@media(max-width:520px){.chapter button{font-size:.67rem}.instrument:has(#turn:not([hidden])) .adjust button{min-width:0}.platepick button{padding-inline:1px}.intro{padding:7px 0}.note{font-size:.76rem}.well canvas{height:clamp(196px,33svh,320px)}}@media(max-width:390px){.instrument:has(#turn:not([hidden]))>section:nth-child(2){grid-template-columns:1fr}.instrument:has(#turn:not([hidden])) .adjust button{min-width:44px}}
+</style></head><body><main><header class="head"><a href="../" class="brand" aria-label="Return to Press Check orders">PRESS CHECK</a><span class="spec">3D chapter / Shadowbox Harbour</span></header>
+<nav class="chapter" aria-label="Shadowbox Harbour puzzles"><button data-level="0"><b>01</b>Last Ferry</button><button data-level="1"><b>02</b>Tide Gates</button><button data-level="2"><b>03</b>Signal House</button><button data-level="3"><b>04</b>Crossing</button></nav>
+<div class="intro"><h1 id="title">Last Ferry</h1><p id="brief">Three cut-paper plates, one harbour. Inspect the original, then match where each plate sits on the press.</p></div>
 <section class="well" aria-label="Rotatable shadow-box press"><span class="artmark" id="tag">01 / Your press</span><canvas id="art" tabindex="0" aria-label="Three-dimensional harbour model. Drag to orbit. Focus and use left or right arrows to turn. A scene description is available below.">The press needs a canvas-capable browser.</canvas><div class="viewbar"><button class="compare" id="ref" aria-pressed="false">View original ↗</button><div class="orbits"><button id="orbitL" aria-label="Rotate view left">↶</button><span>Turn the press</span><button id="orbitR" aria-label="Rotate view right">↷</button></div></div></section>
-<div class="instrument"><section><span class="cap">01 / Choose a plate</span><div class="platepick" id="picks"><button data-p="0" style="--ink:#b45137">Tower<i></i></button><button data-p="1" style="--ink:#528476">Bridge<i></i></button><button data-p="2" style="--ink:#2c5260">Ferry<i></i></button></div></section><section><span class="cap" id="editlabel">02 / Move ferry</span><div class="adjust"><button data-m="left" aria-label="Move selected plate left">←<small>Left</small></button><button data-m="right" aria-label="Move selected plate right">→<small>Right</small></button><button data-m="back" aria-label="Swap selected plate one slot farther from you">↟<small>Back</small></button><button data-m="front" aria-label="Swap selected plate one slot closer to you">↡<small>Front</small></button></div></section><section class="proof"><span class="cap">03 / Check print</span><div class="action"><button class="pull" id="proof">Pull proof</button><button class="retry" id="retry" hidden>Retry</button></div></section></div>
-<div class="foot"><p id="report" class="report" role="status">Drag the scene to look between the plates.</p><p class="meter"><span id="count">0</span> moves</p></div><details><summary>Scene description (includes position clues)</summary><p>The original shows the lighthouse on the far rail at the left stop, the bridge in the centre, and the ferry on the near rail at the right stop. Left/right slide a plate through three stops. Front/back trade rails with its neighbour. Looking and selecting are free.</p><p id="description"></p><p id="best" class="best"></p></details></main>
+<div class="instrument"><section><span class="cap">Plates</span><div class="platepick" id="picks"><button data-p="0" style="--ink:#b45137">Tower<i></i></button><button data-p="1" style="--ink:#528476">Bridge<i></i></button><button data-p="2" style="--ink:#2c5260">Ferry<i></i></button><button data-p="3" hidden>Signal<i></i></button></div></section><section><span class="cap" id="editlabel">Move ferry</span><div class="adjust"><button data-m="left" aria-label="Move selected plate left">←<small>Left</small></button><button data-m="right" aria-label="Move selected plate right">→<small>Right</small></button><button data-m="back" aria-label="Swap selected plate one slot farther from you">↟<small>Back</small></button><button data-m="front" aria-label="Swap selected plate one slot closer to you">↡<small>Front</small></button><button data-m="turn" id="turn" aria-label="Reverse the selected plate" hidden>↔<small>Flip</small></button></div></section><section class="proof"><span class="cap">Proof</span><div class="action"><button class="pull" id="proof">Pull proof</button><button class="retry" id="retry" hidden>Retry</button><button class="next" id="next" hidden>Next puzzle →</button></div></section></div>
+<div class="foot"><p id="report" class="report" role="status">Drag the scene to look between the plates.</p><div class="counter"><button type="button" id="undo" class="undo" aria-label="Undo last adjustment, costs one move">Undo</button><p class="meter"><span id="count">0</span> moves</p></div></div><p class="note" id="mechanic"></p><details><summary>Scene description (includes position clues)</summary><p id="description"></p><p id="best" class="best"></p></details></main>
 <script id="rules">
 const PressRules=(()=>{
-const start=()=>({order:[1,2,0],x:[0,0,-1]});
-const goal=()=>({order:[0,1,2],x:[-1,0,1]});
-const key=s=>s.order.join('')+'/'+s.x.join(',');
-function shift(s,p,m){let n={order:s.order.slice(),x:s.x.slice()},i=n.order.indexOf(p);if(m==='left'||m==='right'){n.x[p]+=m==='right'?1:-1;if(Math.abs(n.x[p])>1)return null}else if(m==='back'||m==='front'){let j=i+(m==='front'?1:-1);if(j<0||j>2)return null;[n.order[i],n.order[j]]=[n.order[j],n.order[i]]}else return null;return n}
-const won=s=>key(s)===key(goal());function minimum(s){let t=goal(),inv=0;for(let i=0;i<3;i++)for(let j=i+1;j<3;j++)inv+=s.order[i]>s.order[j];return inv+s.x.reduce((v,a,i)=>v+Math.abs(a-t.x[i]),0)}return {start,goal,key,shift,won,minimum};
+const levels=[
+ {name:'Last Ferry',brief:'Three cut-paper plates, one harbour. Turn the press and compare it with the original.',note:'Slide a plate across three stops, or swap it with the rail in front or behind.',start:[[1,2,0],[0,0,-1],0],target:[[0,1,2],[-1,0,1],0],pair:[],flip:[],skin:0},
+ {name:'Tide Gates',brief:'The ferry fits once the tower and signal stop pulling against each other.',note:'Tower and Signal share a rack: slide either and the other moves the opposite way. Rail swaps still move just those two neighbours.',start:[[0,3,2,1],[-1,0,1,1],0],target:[[1,2,3,0],[1,-1,-1,-1],0],pair:[[0,3]],flip:[],skin:1},
+ {name:'Signal House',brief:'Watch which way the pennant points. The right footprint can still make the wrong print.',note:'Bridge and Signal share a rack. To flip the Ferry or Signal, first bring it to the front rail. Then put it back where it belongs.',start:[[2,3,0,1],[1,-1,-1,0],0],target:[[1,0,2,3],[-1,1,1,-2],12],pair:[[1,3]],flip:[2,3],skin:2},
+ {name:'Crossing',brief:'Two linked racks, two reversible plates. Check the overlap from both sides before you pull.',note:'Tower ↔ Ferry and Bridge ↔ Signal share racks. To cross the two middle rails, center one of the plates. Flip at the front middle stop.',start:[[2,3,1,0],[2,2,-2,-2],0],target:[[0,2,3,1],[-1,1,1,-1],12],pair:[[0,2],[1,3]],flip:[2,3],benchCenter:true,centerGate:true,skin:3},
+];
+const moves=['left','right','back','front','turn'];
+const copy=([order,x,turn])=>({order:[...order],x:[...x],turn});
+const start=(l=0)=>copy(levels[l].start),goal=(l=0)=>copy(levels[l].target);
+const key=s=>s.order.join('')+'/'+s.x.join(',')+'/'+s.turn;
+function partner(l,p){return levels[l].pair.find(pair=>pair.includes(p))?.find(x=>x!==p)}
+function shift(s,p,m,l=0){
+ const spec=levels[l],n={order:s.order.slice(),x:s.x.slice(),turn:s.turn},i=n.order.indexOf(p);
+ if(i<0)return null;
+ if(m==='left'||m==='right'){const d=m==='right'?1:-1,q=partner(l,p);n.x[p]+=d;if(q!==undefined)n.x[q]-=d;const limit=l<2?1:2;if(n.x.some(x=>Math.abs(x)>limit))return null}
+ else if(m==='back'||m==='front'){let j=i+(m==='front'?1:-1);if(j<0||j>=n.order.length)return null;if(spec.centerGate&&Math.min(i,j)===1&&n.x[p]!==0&&n.x[n.order[j]]!==0)return null;[n.order[i],n.order[j]]=[n.order[j],n.order[i]]}
+ else if(m==='turn'){if(!spec.flip.includes(p)||i!==n.order.length-1||(spec.benchCenter&&n.x[p]!==0))return null;n.turn^=1<<p}
+ else return null;
+ return n;
+}
+const won=(s,l=0)=>key(s)===key(goal(l));
+const cache=[];
+function distances(l=0){
+ if(cache[l])return cache[l];
+ const g=goal(l),table=new Map([[key(g),0]]),queue=[g];
+ for(let i=0;i<queue.length;i++){const s=queue[i],d=table.get(key(s));for(const p of s.order)for(const m of moves){const n=shift(s,p,m,l);if(!n)continue;const k=key(n);if(!table.has(k)){table.set(k,d+1);queue.push(n)}}}
+ return cache[l]=table;
+}
+const minimum=(s,l=0)=>distances(l).get(key(s));
+return {levels,moves,start,goal,key,shift,won,minimum,distances,partner};
 })();</script>
 <script id="drawing">
-function drawPress(ctx,W,H,s,yaw,original=false,selected=2){
+function pressPose(s){
+ const rails=s.order.length===3?[-36,0,36]:[-44,-15,15,44];
+ return s.x.map((x,p)=>({x,z:rails[s.order.indexOf(p)],turn:s.turn&(1<<p)?-1:1,lift:0}));
+}
+function mixPress(a,b,t,p,mode){
+ const f=t*t*(3-2*t);
+ return a.map((v,i)=>({x:v.x+(b[i].x-v.x)*f,z:v.z+(b[i].z-v.z)*f,turn:v.turn+(b[i].turn-v.turn)*f,lift:v.lift*(1-f)+(i===p&&(mode==='front'||mode==='back'||mode==='turn')?7*Math.sin(Math.PI*t):0)}));
+}
+const pressGrain=new Map();
+function drawPressGrain(ctx,W,H,original){
+ const key=Math.round(W)+'/'+Math.round(H)+'/'+original;
+ let layer=pressGrain.get(key);
+ const speckle=(c)=>{
+  let k=1973;
+  const random=()=>((k=(Math.imul(k,1664525)+1013904223)>>>0)/4294967296);
+  c.fillStyle=original?'#493e32':'#293d36';c.fillRect(0,0,W,H);
+  const count=Math.min(2000,Math.round(W*H/110));
+  for(let i=0;i<count;i++){c.fillStyle=i%3?'rgba(247,235,193,.15)':'rgba(9,18,16,.18)';c.fillRect(random()*W,random()*H,.4+random()*1.15,.6)}
+ };
+ if(!layer&&typeof document!=='undefined'){
+  layer=document.createElement('canvas');layer.width=Math.ceil(W);layer.height=Math.ceil(H);speckle(layer.getContext('2d'));
+  if(pressGrain.size>=6)pressGrain.delete(pressGrain.keys().next().value);pressGrain.set(key,layer);
+ }
+ if(layer)ctx.drawImage(layer,0,0,W,H);else speckle(ctx);
+}
+function drawPress(ctx,W,H,s,yaw,original=false,selected=2,skin=0,pose=pressPose(s)){
 const dpr=ctx.canvas.width/W;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
-let seed=1973;const rand=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296);
-ctx.fillStyle=original?'#493e32':'#293d36';ctx.fillRect(0,0,W,H);for(let i=0;i<2100;i++){let x=rand()*W,y=rand()*H;ctx.fillStyle=i%3?'rgba(247,235,193,.15)':'rgba(9,18,16,.18)';ctx.fillRect(x,y,.3+rand()*1.2,.6)}
+drawPressGrain(ctx,W,H,original);
 const yawA=yaw*Math.PI/180,cs=Math.cos(yawA),sn=Math.sin(yawA),pitch=.30,cp=Math.cos(pitch),sp=Math.sin(pitch),sc=Math.min(W/349,H/219);
-function project(x,y,z){let u=x*cs-z*sn,w=x*sn+z*cs,v=(y-54)*cp-sp*w,dist=w*cp+(y-54)*sp,k= 760/(760-dist);return [W*.5+u*sc*k,H*.485-v*sc*k]}
+let pivot=0,turn=1,lift=0;function project(x,y,z){x=pivot+(x-pivot)*turn;y+=lift;let u=x*cs-z*sn,w=x*sn+z*cs,v=(y-54)*cp-sp*w,dist=w*cp+(y-54)*sp,k= 760/(760-dist);return [W*.5+u*sc*k,H*.485-v*sc*k]}
 const path=points=>{ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath()};
 function xyz(points,c,edge){path(points.map(v=>project(...v)));ctx.fillStyle=c;ctx.fill();if(edge){ctx.strokeStyle=edge;ctx.lineWidth=.65*sc;ctx.stroke()}}
 function face(points,z,c,dx=0){xyz(points.map(([x,y])=>[x+dx,y,z]),c)}
@@ -27,43 +79,184 @@ function solid(points,z,c,dx=0,side='#7e6849',th=2.1){face(points,z-th,side,dx);
 const rect=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];const disk=(x,y,r,n=32)=>Array.from({length:n},(_,i)=>[x+r*Math.cos(i*2*Math.PI/n),y+r*Math.sin(i*2*Math.PI/n)]);
 function line(points,c,b=.9){let p=points.map(q=>project(...q));ctx.beginPath();p.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle=c;ctx.lineWidth=b*sc;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke()}
 function l2(points,z,c,b=.9,dx=0){line(points.map(([x,y])=>[x+dx,y,z]),c,b)}
-function paperTex(points,z,dx,color,n){ctx.save();path(points.map(([x,y])=>project(x+dx,y,z)));ctx.clip();let q=points.map(([x,y])=>project(x+dx,y,z)),xs=q.map(v=>v[0]),ys=q.map(v=>v[1]),l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...ys),b=Math.max(...ys);ctx.fillStyle=color;for(let i=0;i<n;i++)ctx.fillRect(l+rand()*(r-l),t+rand()*(b-t),(.48+rand()*1.8)*sc,.56*sc);ctx.restore()}
-const ochre='#c18a4d',edge='#806847',ivory='#f6e7ba',green='#568777',deep='#2b5360',red='#b9553b';
+function paperTex(points,z,dx,color,n){
+ ctx.save();path(points.map(([x,y])=>project(x+dx,y,z)));ctx.clip();
+ const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]),l=Math.min(...xs),r=Math.max(...xs),b=Math.min(...ys),t=Math.max(...ys);
+ let k=Math.imul(n,919)+points.length;
+ const rnd=()=>((k=(Math.imul(k,1664525)+1013904223)>>>0)/4294967296);
+ ctx.fillStyle=color;
+ for(let i=0;i<Math.min(n,Math.round(n*W/510));i++){
+  const p=project(l+rnd()*(r-l)+dx,b+rnd()*(t-b),z);
+  ctx.fillRect(p[0],p[1],(.45+rnd()*1.1)*sc,.53*sc);
+ }
+ ctx.restore();
+}
+
+const tone=[['#dfc48a','#f7e9b7','#568777','#2b5360','#b9553b'],['#b7c2a0','#e7e7bf','#5b7b6d','#334e61','#bc6747'],['#9aaba6','#f2da9c','#4a6a62','#34465e','#ad583e'],['#c48e70','#f6d8a7','#647b66','#343f59','#9d473b']][skin];const [stock,light,green,deep,red]=tone,edge='#806847',ivory='#f6e7ba';
 const backdrop=[[-127,4],[127,4],[127,115],[122,120],[-122,120],[-127,115]];
 // A solid maple base cut into three rails, and a single rigid backdrop.
 let box=(x0,x1,y0,y1,z0,z1,cTop,cSide,cEnd)=>{xyz([[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]],cTop);let x=yaw>=0?x1:x0;xyz([[x,y0,z0],[x,y0,z1],[x,y1,z1],[x,y1,z0]],cEnd);xyz([[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],cSide)};
 box(-133,133,-9,0,-62,53,'#d3af72','#b58a54','#9e784a');for(let j=0;j<3;j++){let y=-2-j*2;line([[-132,y,53],[132,y,53]],j%2?'#ca9f64':'#9f7849',.4)}
-solid(backdrop,-59,'#dfc48a',0,edge,3);paperTex(backdrop,-59,0,'rgba(103,69,42,.30)',980);face(disk(60,84,19),-58.6,'#f7e9b7');for(let j=0;j<5;j++)l2([[20+j*4,52+j*5],[80+j*5,52+j*5]],-58,'#d4b67b',.9);for(let q of [[-99,93],[-45,99],[3,87],[25,102],[100,102]]){let [x,y]=q;l2([[x-2,y],[x+2,y]],-58,'#f7e7b8',1);l2([[x,y-2],[x,y+2]],-58,'#f7e7b8',1)}
+solid(backdrop,-59,stock,0,edge,3);paperTex(backdrop,-59,0,'rgba(103,69,42,.30)',980);face(disk(skin===2?-38:60,84,skin===2?13:19),-58.6,light);for(let j=0;j<5;j++)l2([[20+j*4,52+j*5],[80+j*5,52+j*5]],-58,'#d4b67b',.9);for(let q of [[-99,93],[-45,99],[3,87],[25,102],[100,102]]){let [x,y]=q;l2([[x-2,y],[x+2,y]],-58,'#f7e7b8',1);l2([[x,y-2],[x,y+2]],-58,'#f7e7b8',1)}
+// Each backing stock has its own silhouette. Printed marks do not move with the plates.
+if(skin===1){face([[-126,5],[-126,51],[-107,59],[-95,53],[-82,55],[-65,43],[-43,41],[-24,26],[-9,25],[12,14],[23,5]],-57.65,'#849b87');for(let i=0;i<5;i++)l2([[-124,15+i*3],[-88+i*6,15+i*3]],-57.3,'#c0ccab',.8)}
+if(skin===2){face([[5,4],[35,29],[55,32],[87,51],[101,45],[117,51],[127,48],[127,4]],-57.65,'#677c7e');for(let i=0;i<6;i++)l2([[42+i*13,91],[57+i*13,91]],-57.5,'#bdc5a5',.7);for(let i=0;i<8;i++)l2([[-110+i*13,104],[-115+i*13,94]],-57.3,'#718784',.8)}
+if(skin===3){face([[-126,7],[-126,56],[-109,62],[-95,62],[-80,48],[-68,48],[-54,38],[-32,32],[-10,9]],-57.65,'#8d8170');face([[36,5],[60,31],[70,30],[94,48],[118,42],[127,53],[127,4]],-57.65,'#927467');for(let i=0;i<6;i++)l2([[-11-i*9,24+i*10],[48+i*9,24+i*10]],-57.4,'#e0a985',.7)}
 // Birds, small distant headlands and waves are printed onto the backing stock.
 for(let [x,y] of [[7,89],[19,84]])l2([[x-4,y+1],[x-1,y+1],[x,y-1],[x+3,y+2]],-57.5,'#716849',1.3);
 for(let j=0;j<6;j++)l2([[-100+j*3,34+j*1.4],[-71+j*6,34+j*1.4]],-57.4,'#bca170',.8);
-const rails=[-36,0,36];for(const z of rails){xyz([[-123,.2,z-2],[123,.2,z-2],[123,.2,z+1],[-123,.2,z+1]],'#8d714e');for(let x of [-116,116])line([[x-1,.45,z+3],[x+1,.45,z+4]],'#755f42',.6)}
+const rails=s.order.length===3?[-36,0,36]:[-44,-15,15,44];for(const z of rails){xyz([[-123,.2,z-2],[123,.2,z-2],[123,.2,z+1],[-123,.2,z+1]],'#8d714e');for(let x of [-116,116])line([[x-1,.45,z+3],[x+1,.45,z+4]],'#755f42',.6)}
+if(skin===3){for(const z of [-15,15]){for(const x of [-5,5])line([[x,.5,z-4],[x,.5,z+4]],'#f2e2ac',1.1);face(disk(0,1.5,1.15,10),z+3,'#b95337')}}
 const tower=(z,dx)=>{const island=[[-97,2],[-93,15],[-78,20],[-69,25],[-59,24],[-54,29],[-46,22],[-32,22],[-23,15],[-12,13],[-3,5],[-4,2]];
 solid(island,z,'#ac704b',dx);paperTex(island,z,dx,'rgba(249,228,174,.35)',140);
 let t=[[-69,19],[-54,19],[-55,72],[-65,72]];solid(t,z+.2,ivory,dx);face([[-66.8,44],[-54.6,44],[-55,56],[-65.8,56]],z+.4,red,dx);solid(rect(-67,71,14,5),z+.5,'#834b37',dx);solid(rect(-65,76,10,8),z+.4,'#e9c376',dx);face(rect(-60.6,76,.8,8),z+.5,deep,dx);solid([[-69,84],[-60,92],[-52,84]],z+.5,red,dx);face(rect(-63.4,25,3,6),z+.5,'#695f48',dx);
-for(let i=0;i<4;i++)l2([[-88+i*13,9+i%2*3],[-82+i*13,10+i%2*3]],z+.6,'#e0a56c',1,dx)};
+for(let i=0;i<4;i++)l2([[-88+i*13,9+i%2*3],[-82+i*13,10+i%2*3]],z+.6,'#e0a56c',1,dx);
+if(skin===2){face(rect(-64.5,77,8,6),z+.72,'#f2cd79',dx);l2([[-61,76],[-61,84]],z+.85,'#956e4a',.6,dx)}
+};
 const bridge=(z,dx)=>{let b=[[-100,5],[-100,46],[87,46],[87,4]];for(let [r,l] of [[79,40],[29,-10],[-22,-62]]){b.push([r,4],[r,20]);for(let j=0;j<=12;j++){let a=j*Math.PI/12;b.push([(r+l)/2+(r-l)/2*Math.cos(a),20+16*Math.sin(a)])}b.push([l,4])}b.push([-76,4],[-76,21],[-89,21],[-89,5]);
-solid(b,z,green,dx,'#3f6658',3);paperTex(b,z,dx,'rgba(239,222,173,.37)',630);face(rect(-102,44,191,3),z+.3,'#365e52',dx);for(let i=0;i<17;i++)face(rect(-98+i*11,47,1.3,4),z+.2,'#416a5b',dx);l2([[-100,51],[87,51]],z+.2,'#416a5b',1.15,dx);for(let i=0;i<12;i++)l2([[-97+i*15,41],[-91+i*15,41]],z+.5,'#89ac94',.7,dx)};
+solid(b,z,green,dx,'#3f6658',3);paperTex(b,z,dx,'rgba(239,222,173,.37)',630);face(rect(-102,44,191,3),z+.3,'#365e52',dx);for(let i=0;i<17;i++)face(rect(-98+i*11,47,1.3,4),z+.2,'#416a5b',dx);l2([[-100,51],[87,51]],z+.2,'#416a5b',1.15,dx);for(let i=0;i<12;i++)l2([[-97+i*15,41],[-91+i*15,41]],z+.5,'#89ac94',.7,dx);
+if(skin===1){for(let x of [-63,30,79]){solid(rect(x,2,3,39),z+.7,'#806c4a',dx);l2([[x-1,40],[x+4,40]],z+.9,'#dabc83',1.2,dx)}}
+if(skin>=2){for(let x of [-90,-38,13,66]){l2([[x,48],[x,57]],z+.6,deep,1.1,dx);face(rect(x-1.8,55.8,3.6,3.6),z+.8,'#efd397',dx)}}
+};
 const ferry=(z,dx)=>{let wave=[[-78,1],[-73,4],[-56,5],[-48,3],[-19,6],[-6,3],[18,6],[30,3],[61,6],[71,3],[91,4],[97,1]];solid(wave,z,'#577e80',dx);
 let hull=[[-42,17],[45,17],[37,7],[28,5],[-26,5],[-34,9]];solid(hull,z+.2,deep,dx,'#1a4146',3);paperTex(hull,z+.2,dx,'rgba(245,236,190,.4)',160);face([[-36,11],[40,11],[38,9],[-34,9]],z+.3,red,dx);
 solid([[-29,17],[-26,23],[25,23],[30,17]],z+.4,'#f2d8a0',dx);solid(rect(-15,23,31,8),z+.5,'#d9ac69',dx);face(rect(-17,30,34,2.2),z+.6,deep,dx);for(let i=0;i<4;i++)face(rect(-13+i*7,25,4.2,3.1),z+.7,deep,dx);for(let i=0;i<7;i++)face(rect(-22+i*7,19,3,2),z+.7,deep,dx);
-solid(rect(5,32,5,8),z+.4,red,dx);face(rect(5,38,5,2),z+.6,deep,dx);l2([[-24,22],[-24,44]],z+.4,deep,1.3,dx);face([[-24,44],[-33,41],[-24,39]],z+.6,red,dx);l2([[-24,40],[-36,18]],z+.4,'#53695b',.55,dx);for(let i=0;i<4;i++)l2([[-63+i*40,2],[-50+i*40,2]],z+.8,ivory,.6,dx)};
-s.order.forEach((p,j)=>{const dx=s.x[p]*22,z=rails[j];[tower,bridge,ferry][p](z,dx);if(!original&&p===selected){let x=114;xyz([[x-3,.45,z+5],[x+3,.45,z+5],[x,.45,z+1]],'#783f2e')}});
+solid(rect(5,32,5,8),z+.4,red,dx);face(rect(5,38,5,2),z+.6,deep,dx);l2([[-24,22],[-24,44]],z+.4,deep,1.3,dx);face([[-24,44],[-33,41],[-24,39]],z+.6,red,dx);l2([[-24,40],[-36,18]],z+.4,'#53695b',.55,dx);for(let i=0;i<4;i++)l2([[-63+i*40,2],[-50+i*40,2]],z+.8,ivory,.6,dx);
+if(skin===3){face(rect(-32,13,8,2.5),z+.85,'#d3b486',dx);face(rect(20,13,11,1.3),z+.85,'#d3b486',dx);l2([[-51,5],[-44,8],[-38,5]],z+.9,'#d2e0c3',1,dx)}
+};
+const signal=(z,dx)=>{const house=[[37,2],[37,41],[47,41],[47,51],[77,51],[77,41],[85,41],[85,2]];
+solid(house,z,'#aa7544',dx,'#705137',3);paperTex(house,z,dx,'rgba(255,228,176,.42)',220);
+solid([[33,41],[59,65],[89,41]],z+.2,deep,dx);
+face(rect(51,22,16,14),z+.4,ivory,dx);l2([[59,22],[59,36]],z+.6,deep,.9,dx);l2([[51,29],[67,29]],z+.6,deep,.9,dx);
+face(rect(63,2,10,16),z+.4,deep,dx);l2([[60,62],[60,91]],z+.5,deep,1.65,dx);
+solid([[60,90],[81,85],[74,76],[60,80]],z+.65,red,dx,'#7d4338',1.6);
+for(let i=0;i<4;i++)l2([[39,i*6+6],[47,i*6+6]],z+.65,ivory,.7,dx);
+};
+s.order.slice().sort((p,q)=>pose[p].z-pose[q].z).forEach(p=>{const {x,z,turn:angle,lift:y}=pose[p],dx=x*(skin<2?22:18);pivot=[0,0,0,61][p]+dx;turn=angle;lift=y;[tower,bridge,ferry,signal][p](z,dx);turn=1;lift=0;if(!original&&p===selected){let x=114;xyz([[x-3,.45,z+5],[x+3,.45,z+5],[x,.45,z+1]],'#783f2e')}});
 // Copper tacks on the base front. They track the projected geometry, not screen coordinates.
 for(let x of [-125,125])face(disk(x,-4,1.25,10),53.1,ivory);
 }
 </script>
 <script id="controls">
-(()=>{const $=id=>document.getElementById(id),names=['Tower','Bridge','Ferry'],plateBtns=Array.from(document.querySelectorAll('[data-p]')),moveBtns=Array.from(document.querySelectorAll('[data-m]'));let state=PressRules.start(),sel=2,original=false,yaw=19,moves=0,passed=false,tried=false,drag=null,raf=0,prevX=0;const store='press-check.depth-study.last-ferry.best.v1';let best=null;try{const v=Number(localStorage.getItem(store));if(Number.isInteger(v)&&v>=PressRules.minimum(PressRules.start()))best=v}catch{}
-const art=$('art'),ctx=art.getContext('2d');function redraw(){const rect=art.getBoundingClientRect(),w=rect.width,h=rect.height,ratio=Math.min(2,devicePixelRatio||1);if(!w||!h||!ctx)return;let pw=Math.round(w*ratio),ph=Math.round(h*ratio);if(art.width!==pw||art.height!==ph){art.width=pw;art.height=ph}drawPress(ctx,w,h,original?PressRules.goal():state,yaw+(original?-4:0),original,sel)}
-function drawSoon(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;redraw()})}
+(()=>{
+const $=id=>document.getElementById(id),names=['Tower','Bridge','Ferry','Signal'],
+ plateBtns=Array.from(document.querySelectorAll('[data-p]')),moveBtns=Array.from(document.querySelectorAll('[data-m]')),levelBtns=Array.from(document.querySelectorAll('[data-level]'));
+let level=0,state,sel,original,yaw,copyYaw,moves,passed,tried,tape=[],drag=null,raf=0,prevX=0;
+const storageKey=i=>i?'press-check.shadowbox-harbour.'+i+'.best.v1':'press-check.depth-study.last-ferry.best.v1';
+const attempts=[],slugs=['last-ferry','tide-gates','signal-house','crossing'];
+const attemptKey=i=>'press-check.shadowbox-harbour.'+i+'.attempt.v1';
+function fromDisk(i){
+ try{
+  const a=JSON.parse(localStorage.getItem(attemptKey(i)));
+  if(!a||!Array.isArray(a.state?.order)||!Array.isArray(a.state.x)||!a.state.x.every(Number.isInteger)||!Number.isInteger(a.state.turn)||!a.state.order.includes(a.sel)||!Number.isInteger(a.moves)||a.moves<0||!Number.isFinite(a.yaw)||PressRules.minimum(a.state,i)===undefined)return null;
+  const log=Array.isArray(a.tape)?a.tape.slice(-32).filter(x=>x&&PressRules.moves.includes(x.m)&&a.state.order.includes(x.p)&&x.s&&Array.isArray(x.s.order)&&Array.isArray(x.s.x)&&PressRules.minimum(x.s,i)!==undefined):[];
+  return {state:a.state,sel:a.sel,yaw:Math.max(-58,Math.min(58,a.yaw)),moves:a.moves,tried:!!a.tried,passed:false,tape:log};
+ }catch{return null}
+}
+function saveAttempt(){
+ try{
+  if(passed||(!moves&&!tried))localStorage.removeItem(attemptKey(level));
+  else localStorage.setItem(attemptKey(level),JSON.stringify({state,sel,yaw,moves,tried,tape}));
+ }catch{}
+}
+const min=()=>PressRules.minimum(PressRules.start(level),level);
+const bests=PressRules.levels.map((_,i)=>{try{const raw=localStorage.getItem(storageKey(i));if(!raw)return null;const v=Number(raw);return Number.isInteger(v)&&v>=PressRules.minimum(PressRules.start(i),i)?v:null}catch{return null}});
+const art=$('art'),ctx=art.getContext('2d'),quiet=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)');
+let motion=null,visual=null,camera=null;
+function redraw(now){
+ const rect=art.getBoundingClientRect(),w=rect.width,h=rect.height,ratio=Math.min(2,typeof devicePixelRatio==='number'?devicePixelRatio:1);
+ if(!w||!h||!ctx)return;
+ if(camera){
+   const p=Math.min(1,Math.max(0,(now-camera.at)/180));
+   cameraSet(camera.from+(camera.to-camera.from)*(1-(1-p)**3));
+   if(p>=1)camera=null;else drawSoon();
+ }
+ const pw=Math.round(w*ratio),ph=Math.round(h*ratio);
+ if(art.width!==pw||art.height!==ph){art.width=pw;art.height=ph}
+ if(motion){
+   const t=Math.min(1,Math.max(0,(now-motion.time)/motion.ms));
+   visual=mixPress(motion.a,motion.b,t,motion.p,motion.m);
+   if(t>=1)motion=null;else drawSoon();
+ }else visual=pressPose(state);
+ drawPress(ctx,w,h,original?PressRules.goal(level):state,original&&level>=2?copyYaw:yaw,original,sel,PressRules.levels[level].skin,original?undefined:visual);
+}
+function drawSoon(){if(!raf)raf=requestAnimationFrame(now=>{raf=0;redraw(now)})}
+function moveTo(next,m){
+ if(ctx&&!quiet?.matches)motion={a:visual||pressPose(state),b:pressPose(next),time:performance.now(),ms:m==='turn'?265:185,p:sel,m};
+ state=next;
+}
 function say(text,kind=''){const el=$('report');el.textContent=text;el.dataset.state=kind}
-function refresh(){plateBtns.forEach((b,i)=>{b.setAttribute('aria-pressed',String(sel===i));b.disabled=original||passed});moveBtns.forEach(b=>b.disabled=original||passed||!PressRules.shift(state,sel,b.dataset.m));$('editlabel').textContent='02 / Move '+names[sel].toLowerCase();$('ref').textContent=original?'Return to my press ↙':'View original ↗';$('ref').setAttribute('aria-pressed',String(original));$('proof').disabled=original||passed;$('retry').hidden=!tried&&!passed;$('retry').disabled=original;$('retry').textContent=passed?'Play again':'Retry';$('count').textContent=moves;$('tag').textContent=original?'File print / Original':'01 / Your press';$('description').textContent='Your press, from far to near: '+state.order.map((p,i)=>names[p]+' at the '+['left','middle','right'][state.x[p]+1]+' stop').join('; ')+'.';$('best').textContent=best?'Personal best: '+best+' moves.':'No signed proof yet.';drawSoon()}
-function orbit(n){yaw=Math.max(-58,Math.min(58,yaw+n));drawSoon()}
-$('orbitL').onclick=()=>orbit(-14);$('orbitR').onclick=()=>orbit(14);$('ref').onclick=()=>{original=!original;refresh();if(original)say('Original on the bench. You can turn it, but not move its plates.');else if(passed)say('Proof approved. '+moves+' moves; minimum '+PressRules.minimum(PressRules.start())+'.','win');else say('Your press is back. No moves spent.')};
-plateBtns.forEach((b,i)=>b.onclick=()=>{sel=i;refresh()});moveBtns.forEach(b=>b.onclick=()=>{if(original||passed)return;let next=PressRules.shift(state,sel,b.dataset.m);if(!next)return;state=next;moves++;say(names[sel]+(b.dataset.m==='left'||b.dataset.m==='right'?' slid '+b.dataset.m+'.':' traded places toward the '+b.dataset.m+'.'));refresh()});
-$('proof').onclick=()=>{if(original||passed)return;tried=true;if(PressRules.won(state)){passed=true;let min=PressRules.minimum(PressRules.start());say((moves===min?'Perfect registration.':'Proof approved.')+' '+moves+' moves; minimum '+min+'.','win');if(best===null||moves<best){best=moves;try{localStorage.setItem(store,String(best))}catch{}}}else say('NOT APPROVED · The plates don’t match. Adjust them, or retry from the start.','miss');refresh()};
-$('retry').onclick=()=>{state=PressRules.start();sel=2;original=false;passed=false;tried=false;moves=0;yaw=19;say('Fresh pull. The three plates are back at their starting stops.');refresh()};
-art.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0)return;drag=e.pointerId;prevX=e.clientX;art.setPointerCapture(e.pointerId)});art.addEventListener('pointermove',e=>{if(drag!==e.pointerId)return;orbit((e.clientX-prevX)*.38);prevX=e.clientX});['pointerup','pointercancel','lostpointercapture'].forEach(n=>art.addEventListener(n,()=>{drag=null}));art.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();orbit(e.key==='ArrowLeft'?-8:8)}});if(typeof ResizeObserver!=='undefined')new ResizeObserver(drawSoon).observe(art);window.addEventListener('resize',drawSoon);refresh();
-})();
-</script></body></html>
+function approval(){say((moves===min()?'Perfect registration.':'Proof approved.')+' '+moves+' moves; minimum '+min()+'.','win')}
+function blockedMiddle(p){
+ const i=state.order.indexOf(p),q=state.order[i===1?2:1];
+ return level===3&&(i===1||i===2)&&state.x[p]!==0&&state.x[q]!==0;
+}
+function choose(p){
+ sel=p;refresh();
+ const spec=PressRules.levels[level],pair=PressRules.partner(level,p),name=names[p];
+ if(blockedMiddle(p))say('Center one of the middle plates to pass the narrow gate.');
+ else if(spec.flip.includes(p)&&!PressRules.shift(state,p,'turn',level))say('Bring '+name+' to the front '+(spec.benchCenter?'middle stop':'rail')+' to flip it.');
+ else if(pair!==undefined)say(name+' and '+names[pair]+' slide in opposite directions.');
+ else say(name+' selected.');
+}
+
+function describe(s){return s.order.map(p=>{const x=s.x[p],pos=x===0?'middle':Math.abs(x)===2?'far '+(x<0?'left':'right'):x<0?'left':'right';return names[p]+' at the '+pos+' stop'+(PressRules.levels[level].flip.includes(p)?', '+(s.turn&(1<<p)?'reversed':'normal'): '')}).join('; ')}
+function refresh(){
+ const spec=PressRules.levels[level];
+ levelBtns.forEach((b,i)=>{b.setAttribute('aria-current',String(i===level));const mark=b.querySelector('b');if(mark)mark.textContent=String(i+1).padStart(2,'0')+(bests[i]?' · ✓':'');b.classList.toggle('done',!!bests[i])});
+ plateBtns.forEach((b,i)=>{b.hidden=i>=state.order.length;b.setAttribute('aria-pressed',String(sel===i));const q=PressRules.partner(level,i);b.dataset.linked=String(q!==undefined);b.dataset.rack=q===undefined?'':level===3&&i%2===1?'B':'A';if(q!==undefined)b.setAttribute('aria-label',names[i]+', linked to '+names[q]);else b.removeAttribute('aria-label');b.disabled=original||passed});
+ moveBtns.forEach(b=>{b.hidden=b.dataset.m==='turn'&&!spec.flip.length;b.disabled=original||passed||!PressRules.shift(state,sel,b.dataset.m,level)});
+ $('editlabel').textContent='Move '+names[sel].toLowerCase();$('ref').textContent=original?'Return to my press ↙':'View original ↗';$('ref').setAttribute('aria-pressed',String(original));$('proof').disabled=original||passed;
+ $('retry').hidden=!tried&&!passed;$('retry').disabled=original;$('retry').textContent=passed?'Play again':'Retry';$('next').hidden=!passed||original||level>=PressRules.levels.length-1;
+ paintOrbit();$('undo').disabled=original||passed||!tape.length;$('count').textContent=moves;$('tag').textContent=original?'File print / Original':String(level+1).padStart(2,'0')+' / Your press';
+ $('description').textContent=(original?'Original':'Your press')+', from far to near: '+describe(original?PressRules.goal(level):state)+'.';
+ $('best').textContent=bests[level]?'Personal best: '+bests[level]+' moves.':'No signed proof yet.';
+ drawSoon();
+}
+function open(i,reset=false){
+ if(!Number.isInteger(i)||i<0||i>=PressRules.levels.length)return;
+ if(state&&i!==level)attempts[level]={state,sel,yaw,moves,passed,tried,tape,copyYaw};
+ const saved=!reset&&(attempts[i]||fromDisk(i));
+ level=i;motion=null;visual=null;camera=null;state=saved?saved.state:PressRules.start(i);sel=saved?saved.sel:i?state.order[0]:2;original=false;passed=!!saved?.passed;tried=!!saved?.tried;tape=saved?.tape??[];moves=saved?.moves??0;yaw=saved?.yaw??19;copyYaw=saved?.copyYaw??(i===3?-31:-24);
+ const spec=PressRules.levels[i];if(typeof history!=='undefined'&&typeof location!=='undefined'&&location.hash!=='#'+slugs[i])history.replaceState(null,'','#'+slugs[i]);$('title').textContent=spec.name;$('brief').textContent=spec.brief;$('mechanic').textContent=spec.note;
+ if(passed)approval();else say(reset?'Fresh pull. The plates are back at their starting stops.':saved?'Your attempt is still on the press.':'Drag the scene to look between the plates.');if(reset)saveAttempt();refresh();
+}
+const cameraGet=()=>original&&level>=2?copyYaw:yaw;
+function cameraSet(n){if(original&&level>=2)copyYaw=n;else yaw=n}
+function paintOrbit(){const target=camera?.to??cameraGet();$('orbitL').disabled=target<=-58;$('orbitR').disabled=target>=58}
+function orbit(n,smooth=false){
+ const v=cameraGet(),to=Math.max(-58,Math.min(58,(smooth&&camera?camera.to:v)+n));
+ if(smooth&&ctx&&!quiet?.matches)camera={from:v,to,at:performance.now()};else{camera=null;cameraSet(to)}
+ paintOrbit();drawSoon();
+}
+$('orbitL').onclick=()=>orbit(-14,true);$('orbitR').onclick=()=>orbit(14,true);
+$('ref').onclick=()=>{camera=null;original=!original;refresh();if(original)say(level>=2?'The file print sits at its own angle. You can turn it separately.':'Original on the bench. Turn it to see what overlaps.');else if(passed)approval();else say('Your press is back. No moves spent.')};
+plateBtns.forEach((b,i)=>b.onclick=()=>{if(!original&&!passed)choose(i)});
+moveBtns.forEach(b=>b.onclick=()=>{if(original||passed)return;const m=b.dataset.m,next=PressRules.shift(state,sel,m,level);if(!next)return;if(tape.length>=32)tape.shift();tape.push({s:state,m,p:sel});moveTo(next,m);moves++;saveAttempt();const n=names[sel],q=PressRules.partner(level,sel);say(m==='turn'?n+' flipped.':m==='left'||m==='right'?n+' slid '+m+(q!==undefined?'; '+names[q]+' slid '+(m==='left'?'right':'left'):'')+'.':n+' traded places toward the '+m+'.');refresh()});
+$('proof').onclick=()=>{if(original||passed)return;tried=true;if(PressRules.won(state,level)){passed=true;approval();if(bests[level]===null||moves<bests[level]){bests[level]=moves;try{localStorage.setItem(storageKey(level),String(moves))}catch{}}}else say('NOT APPROVED · Look from another side or compare with the original.','miss');saveAttempt();refresh()};
+$('undo').onclick=()=>{if(original||passed||!tape.length)return;const prev=tape.pop();sel=prev.p;moveTo(prev.s,{left:'right',right:'left',front:'back',back:'front',turn:'turn'}[prev.m]);moves++;saveAttempt();say('Last adjustment undone. Undo counts as one move.');refresh()};
+$('retry').onclick=()=>open(level,true);$('next').onclick=()=>{open(level+1);const tab=levelBtns[level];if(tab)tab.focus({preventScroll:true})};levelBtns.forEach((b,i)=>b.onclick=()=>{if(i!==level)open(i)});
+art.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0)return;camera=null;drag=e.pointerId;prevX=e.clientX;art.setPointerCapture(e.pointerId)});
+art.addEventListener('pointermove',e=>{if(drag!==e.pointerId)return;orbit((e.clientX-prevX)*.38);prevX=e.clientX});['pointerup','pointercancel','lostpointercapture'].forEach(n=>art.addEventListener(n,()=>{drag=null}));
+art.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();orbit(e.key==='ArrowLeft'?-8:8)}});
+// Use the first deliberate tap even if the browser suppresses the synthetic
+// click immediately after dragging the model, but let keyboard clicks through.
+function bindDirectTap(button){
+ const click=button.onclick;let down=null,fired=-Infinity;
+ button.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='touch'&&e.isPrimary&&!button.disabled)down={id:e.pointerId,x:e.clientX,y:e.clientY};
+ });
+ button.addEventListener('pointercancel',()=>{down=null});
+ button.addEventListener('pointerup',e=>{
+  const start=down;down=null;
+  if(!start||start.id!==e.pointerId||button.disabled||Math.hypot(e.clientX-start.x,e.clientY-start.y)>10)return;
+  fired=performance.now();click.call(button,e);
+ });
+ button.onclick=e=>{
+  if(e?.detail>0&&(e.pointerType==='touch'||e.sourceCapabilities?.firesTouchEvents)&&performance.now()-fired<550)return;
+  click.call(button,e);
+ };
+}
+[...plateBtns,...moveBtns,...levelBtns,...['orbitL','orbitR','ref','proof','undo','retry','next'].map($)].forEach(bindDirectTap);
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(drawSoon).observe(art);window.addEventListener('resize',drawSoon);window.addEventListener('hashchange',()=>{const i=slugs.indexOf(location.hash.slice(1));if(i>=0&&i!==level)open(i)});open(typeof location==='undefined'?0:Math.max(0,slugs.indexOf(location.hash.slice(1))));
+})();</script></body></html>
