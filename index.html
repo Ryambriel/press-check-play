@@ -1,49 +1,60 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#eadec1"><meta name="description" content="Pull a proof at a little print shop. Eleven ink-on-paper puzzles for touch and keyboard.">
+<meta name="theme-color" content="#eee9da"><meta name="description" content="A little print shop with a drawer of unfinished orders. Set the ink plates, pull a proof, and see how close you came to the original.">
 <title>Press Check</title>
 <!-- Bump the UTC release stamp whenever the public game changes. -->
-<meta name="press-release" content="202612050022">
+<meta name="press-release" content="202612050414">
 <meta name="apple-mobile-web-app-title" content="Press Check">
 <link rel="apple-touch-icon" sizes="180x180" href="./press-check-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./press-check-icon-192.png">
 <link rel="manifest" href="./app.webmanifest">
-<link rel="stylesheet" href="press-platen-1.css"><script src="press-engine-flyway-1.js" defer></script><script src="press-next-slip-1.js" defer></script>
+<link rel="stylesheet" href="press-proofbench-1.css"><script src="press-engine-second-sheet-1.js" defer></script><script src="press-proofbench-1.js" defer></script>
 <script src="press-update.js?v=2" defer></script>
 </head><body>
 <main id="folio" aria-labelledby="folioName">
-  <div class="cover">
-    <div class="cover-top"><span>Independent print works</span><span>Vol. I</span></div>
-    <h1 id="folioName">Press<br><em>Check</em><b aria-hidden="true">.</b></h1>
-    <svg id="coverArt" viewBox="0 30 192 175" aria-hidden="true"></svg>
-    <p class="cover-caption">Studies in ink &amp; registration.</p>
-  </div>
+  <header class="cover">
+    <div class="cover-type">
+      <p class="cover-top">The registration desk</p>
+      <h1 id="folioName">Press <em>Check</em></h1>
+    </div>
+    <figure class="file-print">
+      <div class="print-face"><svg id="coverArt" viewBox="0 30 192 175" aria-hidden="true"></svg></div>
+      <figcaption>Marsh Heron <span>01 / two inks</span></figcaption>
+    </figure>
+  </header>
   <section class="catalog" aria-label="Print order book">
-    <div class="catalog-top"><span class="imprint">P / C</span><div class="catalog-actions"><button id="sound" aria-pressed="false" type="button">Sound off</button><button id="settingsButton" type="button" aria-haspopup="dialog">Settings</button></div></div>
-    <p class="catalog-kicker">The specimen drawer</p><h2>Eleven small editions.</h2>
-    <p class="catalog-copy">Pick a print. A colour has slipped out of place. Move its ink plate to match the signed original.</p>
-    <nav id="jobs" aria-label="Print orders"></nav>
+    <div class="catalog-top"><h2>Order slips</h2><div class="catalog-actions"><button id="sound" aria-pressed="false" type="button">Sound off</button><button id="settingsButton" type="button" aria-haspopup="dialog">Settings</button></div></div>
+    <p class="catalog-copy">Match the ink plates to the postcard, then pull a proof. Do it in the fewest possible moves for a Perfect.</p>
     <div class="folio-bottom"><button type="button" id="resume">Open press</button><span id="progress"></span></div>
+    <nav id="jobs" aria-label="Print orders"></nav>
     <a href="https://github.com/Ryambriel/press-check-play">GitHub</a>
   </section>
 </main>
 <main id="station" hidden aria-label="Printing workbench">
-  <header class="rail"><button type="button" id="exit" aria-label="Return to print orders"><span aria-hidden="true">☰</span> Orders</button><span class="job-sign"><span id="issue"></span> <strong id="title"></strong></span><button type="button" id="instructionsButton" aria-label="Show print instructions" aria-expanded="false">?</button></header>
+  <header class="rail"><button type="button" id="exit" aria-label="Return to print orders"><span aria-hidden="true">←</span> Orders</button><span class="job-sign"><span id="issue"></span> <strong id="title"></strong></span><button type="button" id="instructionsButton" aria-label="Show print instructions" aria-expanded="false" aria-controls="notes">Help</button></header>
   <p id="moveCount"></p>
   <section class="table" aria-label="Press bed and reference">
-    <div class="bed"><div class="chase"><div class="sheets"><svg id="proof" viewBox="0 0 192 240" role="img" aria-label="Your proof. Drag to move the selected plate."></svg></div></div></div>
+    <div class="bed">
+      <div class="chase">
+        <svg class="bed-gauge" viewBox="0 0 192 240" aria-hidden="true" focusable="false">
+          <path d="M-8 0h5m-2 12h2m-3 12h3m-2 12h2m-5 12h5m-2 12h2m-3 12h3m-2 12h2m-5 12h5m-2 12h2m-3 12h3m-2 12h2m-5 12h5m-2 12h2m-3 12h3m-2 12h2m-5 12h5m-2 12h2m-3 12h3m-2 12h2m-5 12h5"/>
+          <path d="M0 243v5m12-5v2m12-2v3m12-3v2m12-2v5m12-5v2m12-2v3m12-3v2m12-2v5m12-5v2m12-2v3m12-3v2m12-2v5m12-5v2m12-2v3m12-3v2m12-2v5"/>
+        </svg>
+        <div class="sheets"><svg id="proof" viewBox="0 0 192 240" role="img" aria-label="Your proof. Drag to move the selected plate."></svg></div>
+      </div>
+    </div>
     <button type="button" class="postcard" id="referenceButton" aria-expanded="false" aria-keyshortcuts="C" aria-label="Enlarge original postcard">
       <svg id="referenceArt" viewBox="0 0 192 240" aria-hidden="true"></svg>
       <span id="referenceLabel">Original +</span>
     </button>
-    <div class="notes" id="notes" hidden><button type="button" id="closeNotes">Close notes</button><p class="notes-kicker">Printer’s notes</p><p id="intro"></p><p id="tip"></p><p>C opens or closes the postcard · 1–3 select inks · arrows nudge · R turns · F mirrors · [ and ] change print order. Or drag the paper and tap the tools.</p><p>Each grid step, turn, mirror, ink swap, or Undo costs one move. Reset starts a new attempt without erasing your best.</p></div>
+    <div class="notes" id="notes" hidden><button type="button" id="closeNotes">Close notes</button><p class="notes-kicker">Printer’s notes</p><p id="intro"></p><p id="tip"></p><p>Tap the postcard to study it. Put it away to work. The ticks along the left and bottom of your proof are one nudge apart.</p><p>Keyboard: C for the postcard, 1–3 to select inks, arrows to nudge, R to turn, F to mirror, [ and ] to change print order.</p><p>Each step, turn, mirror, ink swap, or Undo costs one move. Reset starts a new attempt without erasing your best.</p></div>
   </section>
   <section class="tray" id="pressTools" aria-label="Press tools">
-    <div class="inks"><p class="tool-label">Select an ink <span>· first printed to last</span></p><div id="rack" class="rack" aria-label="Ink plates in print order"></div></div>
-    <div class="register"><p class="tool-label">Move ink</p><div class="arrows"><button data-move="-1,0" aria-label="Nudge left">←</button><button data-move="0,-1" aria-label="Nudge up">↑</button><button data-move="0,1" aria-label="Nudge down">↓</button><button data-move="1,0" aria-label="Nudge right">→</button></div></div>
+    <div class="inks"><p class="tool-label">Ink plates <span>first printed → last</span></p><div id="rack" class="rack" aria-label="Ink plates in print order"></div></div>
+    <div class="register"><p class="tool-label">Nudge</p><div class="arrows"><button data-move="-1,0" aria-label="Nudge left">←</button><button data-move="0,-1" aria-label="Nudge up">↑</button><button data-move="0,1" aria-label="Nudge down">↓</button><button data-move="1,0" aria-label="Nudge right">→</button></div></div>
     <div class="flips"><p class="tool-label">Plate</p><div><button id="turn" title="R">Turn 90°</button><button id="mirror" title="F">Mirror</button></div></div>
-    <div class="order"><p class="tool-label">Print order</p><div><button id="before" title="Print earlier" aria-label="Print earlier">Earlier</button><button id="after" title="Print later" aria-label="Print later">Later</button></div></div>
+    <div class="order"><p class="tool-label">Print order</p><div><button id="before" title="Print earlier" aria-label="Print earlier">Print earlier</button><button id="after" title="Print later" aria-label="Print later">Print later</button></div></div>
   </section>
   <footer class="press-foot" id="pressActions"><div class="minor"><button id="undo" disabled>Undo</button><button id="reset">Reset</button></div><p id="status" class="status" role="status" aria-live="polite"></p><div class="proof-lever"><button id="print">Pull proof</button><button id="next" hidden>Next job</button></div></footer>
 </main>
