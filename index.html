@@ -4,12 +4,12 @@
 <meta name="theme-color" content="#eee9da"><meta name="description" content="A little print shop with a drawer of unfinished orders. Set the ink plates, pull a proof, and see how close you came to the original.">
 <title>Press Check</title>
 <!-- Bump the UTC release stamp whenever the public game changes. -->
-<meta name="press-release" content="202612050552">
+<meta name="press-release" content="202612050557">
 <meta name="apple-mobile-web-app-title" content="Press Check">
 <link rel="apple-touch-icon" sizes="180x180" href="./press-check-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./press-check-icon-192.png">
 <link rel="manifest" href="./app.webmanifest">
-<link rel="stylesheet" href="press-chapter-fold-1.css"><script src="press-engine-switchback-order-1.js" defer></script><script src="press-chapter-fold-1.js" defer></script>
+<link rel="stylesheet" href="press-proof-retry-1.css"><script src="press-engine-switchback-order-1.js" defer></script><script src="press-proof-retry-1.js" defer></script>
 <script src="press-update.js?v=2" defer></script>
 </head><body>
 <main id="folio" aria-labelledby="folioName">
@@ -56,7 +56,7 @@
     <div class="flips"><p class="tool-label">Plate</p><div><button id="turn" title="R">Turn 90°</button><button id="mirror" title="F">Mirror</button></div></div>
     <div class="order"><p class="tool-label">Print order</p><div><button id="before" title="Print earlier" aria-label="Print earlier">Print earlier</button><button id="after" title="Print later" aria-label="Print later">Print later</button></div></div>
   </section>
-  <footer class="press-foot" id="pressActions"><div class="minor"><button id="undo" disabled>Undo</button><button id="reset">Reset</button></div><p id="status" class="status" role="status" aria-live="polite"></p><div class="proof-lever"><button id="print">Pull proof</button><button id="next" hidden>Next job</button></div></footer>
+  <footer class="press-foot" id="pressActions"><div class="minor"><button id="undo" disabled>Undo</button><button id="reset">Reset</button></div><p id="status" class="status" role="status" aria-live="polite"></p><div class="proof-lever"><button id="retryProof" type="button" title="Restart this proof without erasing your best" hidden>Retry</button><button id="print">Pull proof</button><button id="next" hidden>Next job</button></div></footer>
 </main>
 <dialog id="settingsDialog" aria-labelledby="settingsTitle">
   <div class="settings-paper">
