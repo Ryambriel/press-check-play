@@ -157,6 +157,7 @@ const $=id=>document.getElementById(id),names=['Tower','Bridge','Ferry','Signal'
 let level=0,state,sel,original,yaw,copyYaw,moves,passed,tried,tape=[],drag=null,raf=0,prevX=0;
 const storageKey=i=>i?'press-check.shadowbox-harbour.'+i+'.best.v1':'press-check.depth-study.last-ferry.best.v1';
 const attempts=[],slugs=['last-ferry','tide-gates','signal-house','crossing','lockkeeper'];
+const visitKey='press-check.shadowbox-harbour.last-puzzle.v1';
 const attemptKey=i=>'press-check.shadowbox-harbour.'+i+'.attempt.v1';
 function fromDisk(i){
  try{
@@ -165,6 +166,17 @@ function fromDisk(i){
   const log=Array.isArray(a.tape)?a.tape.slice(-32).filter(x=>x&&PressRules.moves.includes(x.m)&&a.state.order.includes(x.p)&&x.s&&Array.isArray(x.s.order)&&Array.isArray(x.s.x)&&PressRules.minimum(x.s,i)!==undefined):[];
   return {state:a.state,sel:a.sel,yaw:Math.max(-58,Math.min(58,a.yaw)),moves:a.moves,tried:!!a.tried,passed:false,tape:log};
  }catch{return null}
+}
+function chapterEntry(){
+ const explicit=typeof location==='undefined'?-1:slugs.indexOf(location.hash.slice(1));
+ if(explicit>=0)return explicit;
+ try{
+  const visited=slugs.indexOf(localStorage.getItem(visitKey));
+  if(visited>=0)return visited;
+ }catch{}
+ // Before visit tracking, recover an existing attempt when there is just one.
+ const unfinished=slugs.map((_,i)=>i).filter(i=>fromDisk(i));
+ return unfinished.length===1?unfinished[0]:0;
 }
 function saveAttempt(){
  try{
@@ -249,7 +261,8 @@ function open(i,reset=false){
  if(!Number.isInteger(i)||i<0||i>=PressRules.levels.length)return;
  if(state&&i!==level)attempts[level]={state,sel,yaw,moves,passed,tried,tape,copyYaw};
  const saved=!reset&&(attempts[i]||fromDisk(i));
- level=i;motion=null;visual=null;camera=null;state=saved?saved.state:PressRules.start(i);sel=saved?saved.sel:i?state.order[0]:2;original=false;passed=!!saved?.passed;tried=!!saved?.tried;tape=saved?.tape??[];moves=saved?.moves??0;yaw=saved?.yaw??19;copyYaw=saved?.copyYaw??(i===3?-31:-24);
+ level=i;try{localStorage.setItem(visitKey,slugs[i])}catch{}
+ motion=null;visual=null;camera=null;state=saved?saved.state:PressRules.start(i);sel=saved?saved.sel:i?state.order[0]:2;original=false;passed=!!saved?.passed;tried=!!saved?.tried;tape=saved?.tape??[];moves=saved?.moves??0;yaw=saved?.yaw??19;copyYaw=saved?.copyYaw??(i===3?-31:-24);
  const spec=PressRules.levels[i];if(typeof history!=='undefined'&&typeof location!=='undefined'&&location.hash!=='#'+slugs[i])history.replaceState(null,'','#'+slugs[i]);$('title').textContent=spec.name;$('brief').textContent=spec.brief;$('mechanic').textContent=spec.note;
  if(passed)approval();else say(reset?'Fresh pull. The plates are back at their starting stops.':saved?'Your attempt is still on the press.':'Drag the scene to look between the plates.');if(reset)saveAttempt();refresh();
 }
@@ -302,5 +315,5 @@ function bindDirectTap(button){
  };
 }
 [...plateBtns,...moveBtns,...levelBtns,...['orbitL','orbitR','ref','bench','proof','undo','retry','next'].map($)].forEach(bindDirectTap);
-if(typeof ResizeObserver!=='undefined')new ResizeObserver(drawSoon).observe(art);window.addEventListener('resize',drawSoon);window.addEventListener('hashchange',()=>{const i=slugs.indexOf(location.hash.slice(1));if(i>=0&&i!==level)open(i)});open(typeof location==='undefined'?0:Math.max(0,slugs.indexOf(location.hash.slice(1))));
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(drawSoon).observe(art);window.addEventListener('resize',drawSoon);window.addEventListener('hashchange',()=>{const i=slugs.indexOf(location.hash.slice(1));if(i>=0&&i!==level)open(i)});open(chapterEntry());
 })();</script></body></html>
