@@ -164,7 +164,11 @@ function fromDisk(i){
   const a=JSON.parse(localStorage.getItem(attemptKey(i)));
   if(!a||!Array.isArray(a.state?.order)||!Array.isArray(a.state.x)||!a.state.x.every(Number.isInteger)||!Number.isInteger(a.state.turn)||!a.state.order.includes(a.sel)||!Number.isInteger(a.moves)||a.moves<0||!Number.isFinite(a.yaw)||PressRules.minimum(a.state,i)===undefined)return null;
   const log=Array.isArray(a.tape)?a.tape.slice(-32).filter(x=>x&&PressRules.moves.includes(x.m)&&a.state.order.includes(x.p)&&x.s&&Array.isArray(x.s.order)&&Array.isArray(x.s.x)&&PressRules.minimum(x.s,i)!==undefined):[];
-  return {state:a.state,sel:a.sel,yaw:Math.max(-58,Math.min(58,a.yaw)),moves:a.moves,tried:!!a.tried,passed:false,tape:log};
+  // A fresh pull writes the best before the receipt. A stale flag, mismatched
+  // board, or implausible score can never create an approval by being loaded.
+  const best=Number(localStorage.getItem(storageKey(i))),min=PressRules.minimum(PressRules.start(i),i);
+  const passed=a.passed===true&&a.tried===true&&PressRules.won(a.state,i)&&Number.isSafeInteger(best)&&best>=min&&best<=a.moves;
+  return {state:a.state,sel:a.sel,yaw:Math.max(-58,Math.min(58,a.yaw)),moves:a.moves,tried:!!a.tried,passed,tape:passed?[]:log};
  }catch{return null}
 }
 function chapterEntry(){
@@ -180,8 +184,8 @@ function chapterEntry(){
 }
 function saveAttempt(){
  try{
-  if(passed||(!moves&&!tried))localStorage.removeItem(attemptKey(level));
-  else localStorage.setItem(attemptKey(level),JSON.stringify({state,sel,yaw,moves,tried,tape}));
+  if(!moves&&!tried)localStorage.removeItem(attemptKey(level));
+  else localStorage.setItem(attemptKey(level),JSON.stringify({state,sel,yaw,moves,tried,passed,tape:passed?[]:tape}));
  }catch{}
 }
 const min=()=>PressRules.minimum(PressRules.start(level),level);
