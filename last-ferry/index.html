@@ -8,7 +8,7 @@
 <nav class="chapter" aria-label="Shadowbox Harbour puzzles"><button data-level="0"><b>01</b>Last Ferry</button><button data-level="1"><b>02</b>Tide Gates</button><button data-level="2"><b>03</b>Signal House</button><button data-level="3"><b>04</b>Crossing</button><button data-level="4"><b>05</b>Lockkeeper</button></nav>
 <div class="intro"><h1 id="title">Last Ferry</h1><p id="brief">Three cut-paper plates, one harbour. Inspect the original, then match where each plate sits on the press.</p></div>
 <section id="well" class="well" aria-label="Rotatable shadow-box press"><div class="views" role="group" aria-label="Press view"><button type="button" id="bench" aria-pressed="true" aria-controls="art">Your press</button><button type="button" id="ref" aria-pressed="false" aria-controls="art">Original</button></div><div class="scene"><span class="artmark" id="tag">01 / Your press</span><span class="lock-dial" id="lockDial" hidden></span><canvas id="art" tabindex="0" aria-label="Three-dimensional harbour model. Drag to orbit. Focus and use left or right arrows to turn. A scene description is available below.">The press needs a canvas-capable browser.</canvas></div><div class="viewbar"><div class="orbits"><button id="orbitL" aria-label="Rotate view left">↶</button><span>Turn the press</span><button id="orbitR" aria-label="Rotate view right">↷</button></div></div></section>
-<div class="instrument"><section><span class="cap">Plates</span><div class="platepick" id="picks"><button data-p="0" style="--ink:#b45137">Tower<i></i></button><button data-p="1" style="--ink:#528476">Bridge<i></i></button><button data-p="2" style="--ink:#2c5260">Ferry<i></i></button><button data-p="3" hidden>Signal<i></i></button></div></section><section><span class="cap" id="editlabel">Move ferry</span><div class="adjust"><button data-m="left" aria-label="Move selected plate left">←<small>Left</small></button><button data-m="right" aria-label="Move selected plate right">→<small>Right</small></button><button data-m="back" aria-label="Swap selected plate one slot farther from you">↟<small>Back</small></button><button data-m="front" aria-label="Swap selected plate one slot closer to you">↡<small>Front</small></button><button data-m="turn" id="turn" aria-label="Reverse the selected plate" aria-describedby="flipNote" hidden>↔<small>Flip</small></button></div><p class="flip-note" id="flipNote" role="status" hidden></p></section><section class="proof"><span class="cap">Proof</span><div class="action"><button class="pull" id="proof">Pull proof</button><button class="retry" id="retry" hidden>Retry</button><button class="next" id="next" hidden>Next puzzle →</button></div></section></div>
+<div class="instrument"><section><span class="cap">Plates</span><div class="platepick" id="picks"><button data-p="0" style="--ink:#b45137">Tower<i></i></button><button data-p="1" style="--ink:#528476">Bridge<i></i></button><button data-p="2" style="--ink:#2c5260">Ferry<i></i></button><button data-p="3" hidden>Signal<i></i></button></div></section><section><span class="cap" id="editlabel">Move ferry</span><div class="adjust"><button data-m="left" aria-label="Move selected plate left">←<small>Left</small></button><button data-m="right" aria-label="Move selected plate right">→<small>Right</small></button><button data-m="back" aria-label="Swap selected plate one slot farther from you">↟<small>Back</small></button><button data-m="front" aria-label="Swap selected plate one slot closer to you">↡<small>Front</small></button><button data-m="turn" id="turn" aria-label="Reverse the selected plate" aria-describedby="flipNote" hidden>↔<small>Flip</small></button></div><p class="flip-note" id="flipNote" role="status" hidden></p></section><section class="proof"><span class="cap" id="sheetCount">3 proofs left</span><div class="action"><button class="pull" id="proof" aria-describedby="sheetCount">Pull proof</button><button class="retry" id="retry" hidden>Retry</button><button class="next" id="next" hidden>Next puzzle →</button></div></section></div>
 <div class="foot"><p id="report" class="report" role="status">Drag the scene to look between the plates.</p><div class="counter"><button type="button" id="undo" class="undo" aria-label="Undo last adjustment, costs one move">Undo</button><p class="meter"><span id="count">0</span> moves</p></div></div><p class="note" id="mechanic"></p><details><summary>Scene description (includes position clues)</summary><p id="description"></p><p id="best" class="best"></p></details></main>
 <script id="rules">
 const PressRules=(()=>{
@@ -154,11 +154,15 @@ for(let x of [-125,125])face(disk(x,-4,1.25,10),53.1,ivory);
 (()=>{
 const $=id=>document.getElementById(id),names=['Tower','Bridge','Ferry','Signal'],
  plateBtns=Array.from(document.querySelectorAll('[data-p]')),moveBtns=Array.from(document.querySelectorAll('[data-m]')),levelBtns=Array.from(document.querySelectorAll('[data-level]'));
-let level=0,state,sel,original,yaw,copyYaw,moves,passed,tried,tape=[],drag=null,raf=0,prevX=0;
+let level=0,state,sel,original,yaw,copyYaw,moves,passed,tried,pulls=0,tape=[],drag=null,raf=0,prevX=0;
 const storageKey=i=>i?'press-check.shadowbox-harbour.'+i+'.best.v1':'press-check.depth-study.last-ferry.best.v1';
 const attempts=[],slugs=['last-ferry','tide-gates','signal-house','crossing','lockkeeper'];
 const visitKey='press-check.shadowbox-harbour.last-puzzle.v1';
 const attemptKey=i=>'press-check.shadowbox-harbour.'+i+'.attempt.v1';
+const proofLimit=3;
+const spent=()=>!passed&&pulls>=proofLimit;
+const remaining=n=>n+' proof'+(n===1?'':'s')+' left';
+function lockedNotice(){say('OUT OF PROOFS · Reset the puzzle to try again.','miss')}
 function fromDisk(i){
  try{
   const a=JSON.parse(localStorage.getItem(attemptKey(i)));
@@ -168,7 +172,10 @@ function fromDisk(i){
   // board, or implausible score can never create an approval by being loaded.
   const best=Number(localStorage.getItem(storageKey(i))),min=PressRules.minimum(PressRules.start(i),i);
   const passed=a.passed===true&&a.tried===true&&PressRules.won(a.state,i)&&Number.isSafeInteger(best)&&best>=min&&best<=a.moves;
-  return {state:a.state,sel:a.sel,yaw:Math.max(-58,Math.min(58,a.yaw)),moves:a.moves,tried:!!a.tried,passed,tape:passed?[]:log};
+  // Older benches did not count sheets. Preserve their board and prior verdict
+  // without retroactively charging for unknown pulls.
+  const pulls=Number.isSafeInteger(a.pulls)?Math.min(proofLimit,Math.max(0,a.pulls)):0;
+  return {pulls,state:a.state,sel:a.sel,yaw:Math.max(-58,Math.min(58,a.yaw)),moves:a.moves,tried:!!a.tried||pulls>0,passed,tape:passed?[]:log};
  }catch{return null}
 }
 function chapterEntry(){
@@ -188,8 +195,8 @@ function saveAttempt(){
   // Keep the intended angle even if the page closes in the middle of a turn.
   const benchYaw=!original&&camera?camera.to:yaw;
   const startPlate=level?PressRules.levels[level].start[0][0]:2;
-  if(!moves&&!tried&&sel===startPlate&&benchYaw===19)localStorage.removeItem(attemptKey(level));
-  else localStorage.setItem(attemptKey(level),JSON.stringify({state,sel,yaw:benchYaw,moves,tried,passed,tape:passed?[]:tape}));
+  if(!moves&&!pulls&&!tried&&sel===startPlate&&benchYaw===19)localStorage.removeItem(attemptKey(level));
+  else localStorage.setItem(attemptKey(level),JSON.stringify({state,sel,yaw:benchYaw,moves,tried,passed,pulls,tape:passed?[]:tape}));
  }catch{}
 }
 const min=()=>PressRules.minimum(PressRules.start(level),level);
@@ -239,9 +246,10 @@ function paintFlip(spec){
  note.hidden=!spec.flip.length;
  if(note.hidden)return;
  const name=names[sel],front=state.order.at(-1)===sel,middle=state.x[sel]===0;
- const ready=!original&&!passed&&!!PressRules.shift(state,sel,'turn',level);
+ const ready=!original&&!passed&&!spent()&&!!PressRules.shift(state,sel,'turn',level);
  let detail;
  if(original)detail='Switch to Your press to flip a plate.';
+ else if(spent())detail='Reset the puzzle to adjust plates again.';
  else if(passed)detail='Proof approved. Replay to move or flip plates.';
  else if(!spec.flip.includes(sel))detail='Only the Ferry and Signal can flip.';
  else if(!front&&spec.benchCenter&&!middle)detail=name+' needs the front rail and middle stop to flip.';
@@ -254,25 +262,25 @@ function paintFlip(spec){
 function refresh(){
  const spec=PressRules.levels[level];
  levelBtns.forEach((b,i)=>{b.setAttribute('aria-current',String(i===level));const mark=b.querySelector('b');if(mark)mark.textContent=String(i+1).padStart(2,'0')+(bests[i]?' · ✓':'');b.classList.toggle('done',!!bests[i])});
- plateBtns.forEach((b,i)=>{b.hidden=i>=state.order.length;b.setAttribute('aria-pressed',String(sel===i));const q=PressRules.partner(level,i);b.dataset.linked=String(q!==undefined);b.dataset.rack=q===undefined?'':spec.pair.length===2&&i%2===1?'B':'A';if(q!==undefined)b.setAttribute('aria-label',names[i]+', linked to '+names[q]);else b.removeAttribute('aria-label');b.disabled=original||passed});
- moveBtns.forEach(b=>{b.hidden=b.dataset.m==='turn'&&!spec.flip.length;b.disabled=original||passed||!PressRules.shift(state,sel,b.dataset.m,level)});
+ plateBtns.forEach((b,i)=>{b.hidden=i>=state.order.length;b.setAttribute('aria-pressed',String(sel===i));const q=PressRules.partner(level,i);b.dataset.linked=String(q!==undefined);b.dataset.rack=q===undefined?'':spec.pair.length===2&&i%2===1?'B':'A';if(q!==undefined)b.setAttribute('aria-label',names[i]+', linked to '+names[q]);else b.removeAttribute('aria-label');b.disabled=original||passed||spent()});
+ moveBtns.forEach(b=>{b.hidden=b.dataset.m==='turn'&&!spec.flip.length;b.disabled=original||passed||spent()||!PressRules.shift(state,sel,b.dataset.m,level)});
  paintFlip(spec);
  const dial=$('lockDial');dial.hidden=!spec.flagGate;if(spec.flagGate){const shown=original?PressRules.goal(level):state,open=!!(shown.turn&8);dial.textContent='Middle lock · '+(open?'open':'shut');dial.dataset.open=String(open)}
- $('editlabel').textContent='Move '+names[sel].toLowerCase();$('well').dataset.view=original?'original':'press';$('bench').setAttribute('aria-pressed',String(!original));$('ref').setAttribute('aria-pressed',String(original));$('proof').disabled=original||passed;
- $('retry').hidden=!tried&&!passed;$('retry').disabled=original;$('retry').textContent=passed?'Play again':'Retry';$('next').hidden=!passed||original||level>=PressRules.levels.length-1;
- paintOrbit();$('undo').disabled=original||passed||!tape.length;$('count').textContent=moves;$('tag').textContent=original?'Original · reference only':String(level+1).padStart(2,'0')+' / Your press';
+ $('editlabel').textContent='Move '+names[sel].toLowerCase();$('well').dataset.view=original?'original':'press';$('bench').setAttribute('aria-pressed',String(!original));$('ref').setAttribute('aria-pressed',String(original));$('proof').disabled=original||passed||spent();$('sheetCount').textContent=passed?'Proof approved':remaining(proofLimit-pulls);
+ $('retry').hidden=!tried&&!passed;$('retry').disabled=original;$('retry').textContent=passed?'Play again':spent()?'Reset puzzle':'Retry';$('next').hidden=!passed||original||level>=PressRules.levels.length-1;
+ paintOrbit();$('undo').disabled=original||passed||spent()||!tape.length;$('count').textContent=moves;$('tag').textContent=original?'Original · reference only':String(level+1).padStart(2,'0')+' / Your press';
  $('description').textContent=(original?'Original':'Your press')+', from far to near: '+describe(original?PressRules.goal(level):state)+'.';
  $('best').textContent=bests[level]?'Personal best: '+bests[level]+' moves.':'No signed proof yet.';
  drawSoon();
 }
-function open(i,reset=false){
+function open(i,reset=false,keepPulls=0){
  if(!Number.isInteger(i)||i<0||i>=PressRules.levels.length)return;
- if(state&&i!==level)attempts[level]={state,sel,yaw:!original&&camera?camera.to:yaw,moves,passed,tried,tape,copyYaw};
+ if(state&&i!==level)attempts[level]={state,sel,yaw:!original&&camera?camera.to:yaw,moves,passed,tried,pulls,tape,copyYaw};
  const saved=!reset&&(attempts[i]||fromDisk(i));
  level=i;try{localStorage.setItem(visitKey,slugs[i])}catch{}
- motion=null;visual=null;camera=null;state=saved?saved.state:PressRules.start(i);sel=saved?saved.sel:i?state.order[0]:2;original=false;passed=!!saved?.passed;tried=!!saved?.tried;tape=saved?.tape??[];moves=saved?.moves??0;yaw=saved?.yaw??19;copyYaw=saved?.copyYaw??(i===3?-31:-24);
+ motion=null;visual=null;camera=null;state=saved?saved.state:PressRules.start(i);sel=saved?saved.sel:i?state.order[0]:2;original=false;passed=!!saved?.passed;pulls=saved?saved.pulls:keepPulls;tried=!!saved?.tried||pulls>0;tape=saved?.tape??[];moves=saved?.moves??0;yaw=saved?.yaw??19;copyYaw=saved?.copyYaw??(i===3?-31:-24);
  const spec=PressRules.levels[i];if(typeof history!=='undefined'&&typeof location!=='undefined'&&location.hash!=='#'+slugs[i])history.replaceState(null,'','#'+slugs[i]);$('title').textContent=spec.name;$('brief').textContent=spec.brief;$('mechanic').textContent=spec.note;
- if(passed)approval();else say(reset?'Fresh pull. The plates are back at their starting stops.':saved?'Your attempt is still on the press.':'Drag the scene to look between the plates.');if(reset)saveAttempt();refresh();
+ if(passed)approval();else if(spent())lockedNotice();else if(saved?.tried&&!pulls)say('Your previous proof was not approved. '+remaining(proofLimit)+'.','miss');else say(reset?'Plates reset. '+remaining(proofLimit-pulls)+'.':saved?'Your attempt is still on the press.':'Drag the scene to look between the plates.');if(reset)saveAttempt();refresh();
 }
 const cameraGet=()=>original?copyYaw:yaw;
 function cameraSet(n){if(original)copyYaw=n;else yaw=n}
@@ -292,15 +300,22 @@ function showView(showOriginal){
  refresh();
  if(original)say('Original shown from your angle. Rotate it without changing your press.');
  else if(passed)approval();
+ else if(spent())lockedNotice();
  else say('Back at your press. No moves spent.');
 }
 $('ref').onclick=()=>showView(true);
 $('bench').onclick=()=>showView(false);
-plateBtns.forEach((b,i)=>b.onclick=()=>{if(!original&&!passed)choose(i)});
-moveBtns.forEach(b=>b.onclick=()=>{if(original||passed)return;const m=b.dataset.m,next=PressRules.shift(state,sel,m,level);if(!next)return;if(tape.length>=32)tape.shift();tape.push({s:state,m,p:sel});moveTo(next,m);moves++;saveAttempt();const n=names[sel],q=PressRules.partner(level,sel);say(m==='turn'?n+' flipped.':m==='left'||m==='right'?n+' slid '+m+(q!==undefined?'; '+names[q]+' slid '+(m==='left'?'right':'left'):'')+'.':n+' traded places toward the '+m+'.');refresh()});
-$('proof').onclick=()=>{if(original||passed)return;tried=true;if(PressRules.won(state,level)){passed=true;approval();if(bests[level]===null||moves<bests[level]){bests[level]=moves;try{localStorage.setItem(storageKey(level),String(moves))}catch{}}}else say('NOT APPROVED · Look from another side or compare with the original.','miss');saveAttempt();refresh()};
-$('undo').onclick=()=>{if(original||passed||!tape.length)return;const prev=tape.pop();sel=prev.p;moveTo(prev.s,{left:'right',right:'left',front:'back',back:'front',turn:'turn'}[prev.m]);moves++;saveAttempt();say('Last adjustment undone. Undo counts as one move.');refresh()};
-$('retry').onclick=()=>open(level,true);$('next').onclick=()=>{open(level+1);const tab=levelBtns[level];if(tab)tab.focus({preventScroll:true})};levelBtns.forEach((b,i)=>b.onclick=()=>{if(i!==level)open(i)});
+plateBtns.forEach((b,i)=>b.onclick=()=>{if(!original&&!passed&&!spent())choose(i)});
+moveBtns.forEach(b=>b.onclick=()=>{if(original||passed||spent())return;const m=b.dataset.m,next=PressRules.shift(state,sel,m,level);if(!next)return;if(tape.length>=32)tape.shift();tape.push({s:state,m,p:sel});moveTo(next,m);moves++;saveAttempt();const n=names[sel],q=PressRules.partner(level,sel);say(m==='turn'?n+' flipped.':m==='left'||m==='right'?n+' slid '+m+(q!==undefined?'; '+names[q]+' slid '+(m==='left'?'right':'left'):'')+'.':n+' traded places toward the '+m+'.');refresh()});
+$('proof').onclick=()=>{if(original||passed||spent())return;pulls++;tried=true;if(PressRules.won(state,level)){passed=true;approval();if(bests[level]===null||moves<bests[level]){bests[level]=moves;try{localStorage.setItem(storageKey(level),String(moves))}catch{}}}else if(spent())lockedNotice();else say('NOT APPROVED · '+remaining(proofLimit-pulls)+'.','miss');saveAttempt();refresh()};
+$('undo').onclick=()=>{if(original||passed||spent()||!tape.length)return;const prev=tape.pop();sel=prev.p;moveTo(prev.s,{left:'right',right:'left',front:'back',back:'front',turn:'turn'}[prev.m]);moves++;saveAttempt();say('Last adjustment undone. Undo counts as one move.');refresh()};
+$('retry').onclick=()=>{
+ if(original||!tried)return;
+ // Retry a layout without replenishing the paper. A failed run needs a
+ // deliberate reset; navigating or inspecting the print never buys a proof.
+ if(spent()&&!window.confirm('Reset this puzzle? You’ll start over with 3 proofs.'))return;
+ open(level,true,(spent()||passed)?0:pulls);
+};$('next').onclick=()=>{open(level+1);const tab=levelBtns[level];if(tab)tab.focus({preventScroll:true})};levelBtns.forEach((b,i)=>b.onclick=()=>{if(i!==level)open(i)});
 art.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0)return;camera=null;drag=e.pointerId;prevX=e.clientX;art.setPointerCapture(e.pointerId)});
 art.addEventListener('pointermove',e=>{if(drag!==e.pointerId)return;orbit((e.clientX-prevX)*.38,false,false);prevX=e.clientX});['pointerup','pointercancel','lostpointercapture'].forEach(n=>art.addEventListener(n,e=>{if(drag!==e.pointerId)return;drag=null;if(!original)saveAttempt()}));
 art.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();orbit(e.key==='ArrowLeft'?-8:8)}});
@@ -323,6 +338,6 @@ function bindDirectTap(button){
   click.call(button,e);
  };
 }
-[...plateBtns,...moveBtns,...levelBtns,...['orbitL','orbitR','ref','bench','proof','undo','retry','next'].map($)].forEach(bindDirectTap);
+[...plateBtns,...moveBtns,...levelBtns,...['orbitL','orbitR','ref','bench','proof','undo','next'].map($)].forEach(bindDirectTap);
 if(typeof ResizeObserver!=='undefined')new ResizeObserver(drawSoon).observe(art);window.addEventListener('resize',drawSoon);window.addEventListener('hashchange',()=>{const i=slugs.indexOf(location.hash.slice(1));if(i>=0&&i!==level)open(i)});open(chapterEntry());
 })();</script></body></html>

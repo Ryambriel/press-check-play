@@ -4,12 +4,12 @@
 <meta name="theme-color" content="#eee9da"><meta name="description" content="A little print shop with a drawer of unfinished orders. Set the ink plates, pull a proof, and see how close you came to the original.">
 <title>Press Check</title>
 <!-- Bump the UTC release stamp whenever the public game changes. -->
-<meta name="press-release" content="202612071635">
+<meta name="press-release" content="202612071646">
 <meta name="apple-mobile-web-app-title" content="Press Check">
 <link rel="apple-touch-icon" sizes="180x180" href="./press-check-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./press-check-icon-192.png">
 <link rel="manifest" href="./app.webmanifest">
-<link rel="stylesheet" href="press-postcard-scale-1.css"><script src="press-engine-tin-toys-1.js" defer></script><script src="press-in-tab-1.js" defer></script>
+<link rel="stylesheet" href="press-postcard-scale-1.css"><script src="press-engine-tin-toys-1.js" defer></script><script src="press-three-pulls-1.js" defer></script>
 <script src="press-update.js?v=2" defer></script>
 </head><body>
 <main id="folio" aria-labelledby="folioName">
@@ -52,7 +52,7 @@
       <svg id="referenceArt" viewBox="0 0 192 240" aria-hidden="true"></svg>
       <span id="referenceLabel">Original +</span>
     </button>
-    <div class="notes" id="notes" hidden><button type="button" id="closeNotes">Close notes</button><p class="notes-kicker">Printer’s notes</p><p id="intro"></p><p id="tip"></p><p>Tap the postcard to study it. Put it away to work. The ticks along the left and bottom of your proof are one nudge apart.</p><p>Keyboard: C for the postcard, 1–5 to select inks, arrows to nudge, R to turn, F to mirror, [ and ] to change print order.</p><p>Each step, turn, mirror, ink swap, or Undo costs one move. You can leave mid-proof: the selected ink and your last 50 adjustments are saved. Reset starts a new attempt without erasing your best.</p></div>
+    <div class="notes" id="notes" hidden><button type="button" id="closeNotes">Close notes</button><p class="notes-kicker">Printer’s notes</p><p id="intro"></p><p id="tip"></p><p>Tap the postcard to study it. Put it away to work. The ticks along the left and bottom of your proof are one nudge apart.</p><p>Keyboard: C for the postcard, 1–5 to select inks, arrows to nudge, R to turn, F to mirror, [ and ] to change print order.</p><p>You have three Pull Proofs per attempt. Three rejections mean you must reset. Each step, turn, mirror, ink swap, or Undo costs one move. You can leave mid-proof: the selected ink and your last 50 adjustments are saved. Reset starts a new attempt without erasing your best.</p></div>
   </section>
   <section class="tray" id="pressTools" aria-label="Press tools">
     <div class="inks"><p class="tool-label">Ink plates <span>first printed → last</span></p><div id="rack" class="rack" aria-label="Ink plates in print order"></div></div>
