@@ -184,8 +184,12 @@ function chapterEntry(){
 }
 function saveAttempt(){
  try{
-  if(!moves&&!tried)localStorage.removeItem(attemptKey(level));
-  else localStorage.setItem(attemptKey(level),JSON.stringify({state,sel,yaw,moves,tried,passed,tape:passed?[]:tape}));
+  // An inspection is free, but it is still where the player left the bench.
+  // Keep the intended angle even if the page closes in the middle of a turn.
+  const benchYaw=!original&&camera?camera.to:yaw;
+  const startPlate=level?PressRules.levels[level].start[0][0]:2;
+  if(!moves&&!tried&&sel===startPlate&&benchYaw===19)localStorage.removeItem(attemptKey(level));
+  else localStorage.setItem(attemptKey(level),JSON.stringify({state,sel,yaw:benchYaw,moves,tried,passed,tape:passed?[]:tape}));
  }catch{}
 }
 const min=()=>PressRules.minimum(PressRules.start(level),level);
@@ -221,7 +225,7 @@ function blockedMiddle(p){
  return level===3&&(i===1||i===2)&&state.x[p]!==0&&state.x[q]!==0;
 }
 function choose(p){
- sel=p;refresh();
+ sel=p;saveAttempt();refresh();
  const spec=PressRules.levels[level],pair=PressRules.partner(level,p),name=names[p];
  if(blockedMiddle(p))say('Center one of the middle plates to pass the narrow gate.');
  else if(spec.flip.includes(p)&&!PressRules.shift(state,p,'turn',level))say('Bring '+name+' to the front '+(spec.benchCenter?'middle stop':'rail')+' to flip it.');
@@ -263,7 +267,7 @@ function refresh(){
 }
 function open(i,reset=false){
  if(!Number.isInteger(i)||i<0||i>=PressRules.levels.length)return;
- if(state&&i!==level)attempts[level]={state,sel,yaw,moves,passed,tried,tape,copyYaw};
+ if(state&&i!==level)attempts[level]={state,sel,yaw:!original&&camera?camera.to:yaw,moves,passed,tried,tape,copyYaw};
  const saved=!reset&&(attempts[i]||fromDisk(i));
  level=i;try{localStorage.setItem(visitKey,slugs[i])}catch{}
  motion=null;visual=null;camera=null;state=saved?saved.state:PressRules.start(i);sel=saved?saved.sel:i?state.order[0]:2;original=false;passed=!!saved?.passed;tried=!!saved?.tried;tape=saved?.tape??[];moves=saved?.moves??0;yaw=saved?.yaw??19;copyYaw=saved?.copyYaw??(i===3?-31:-24);
@@ -273,9 +277,10 @@ function open(i,reset=false){
 const cameraGet=()=>original?copyYaw:yaw;
 function cameraSet(n){if(original)copyYaw=n;else yaw=n}
 function paintOrbit(){const target=camera?.to??cameraGet();$('orbitL').disabled=target<=-58;$('orbitR').disabled=target>=58}
-function orbit(n,smooth=false){
+function orbit(n,smooth=false,remember=true){
  const v=cameraGet(),to=Math.max(-58,Math.min(58,(smooth&&camera?camera.to:v)+n));
  if(smooth&&ctx&&!quiet?.matches)camera={from:v,to,at:performance.now()};else{camera=null;cameraSet(to)}
+ if(remember&&!original)saveAttempt();
  paintOrbit();drawSoon();
 }
 $('orbitL').onclick=()=>orbit(-14,true);$('orbitR').onclick=()=>orbit(14,true);
@@ -297,7 +302,7 @@ $('proof').onclick=()=>{if(original||passed)return;tried=true;if(PressRules.won(
 $('undo').onclick=()=>{if(original||passed||!tape.length)return;const prev=tape.pop();sel=prev.p;moveTo(prev.s,{left:'right',right:'left',front:'back',back:'front',turn:'turn'}[prev.m]);moves++;saveAttempt();say('Last adjustment undone. Undo counts as one move.');refresh()};
 $('retry').onclick=()=>open(level,true);$('next').onclick=()=>{open(level+1);const tab=levelBtns[level];if(tab)tab.focus({preventScroll:true})};levelBtns.forEach((b,i)=>b.onclick=()=>{if(i!==level)open(i)});
 art.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0)return;camera=null;drag=e.pointerId;prevX=e.clientX;art.setPointerCapture(e.pointerId)});
-art.addEventListener('pointermove',e=>{if(drag!==e.pointerId)return;orbit((e.clientX-prevX)*.38);prevX=e.clientX});['pointerup','pointercancel','lostpointercapture'].forEach(n=>art.addEventListener(n,()=>{drag=null}));
+art.addEventListener('pointermove',e=>{if(drag!==e.pointerId)return;orbit((e.clientX-prevX)*.38,false,false);prevX=e.clientX});['pointerup','pointercancel','lostpointercapture'].forEach(n=>art.addEventListener(n,e=>{if(drag!==e.pointerId)return;drag=null;if(!original)saveAttempt()}));
 art.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();orbit(e.key==='ArrowLeft'?-8:8)}});
 // Use the first deliberate tap even if the browser suppresses the synthetic
 // click immediately after dragging the model, but let keyboard clicks through.
